@@ -1,7 +1,20 @@
-import app from "./app.js";
+import { prisma } from '@ecommerce/database';
+import app from './app.js';
+import { env } from './config/env.js';
 
-const PORT = process.env.PORT || 5000;
+const PORT = env.PORT;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await prisma.$connect();
+    console.log('Database connected');
+    app.listen(PORT, () => {
+      console.log(`SERVER is running on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error);
+    process.exit(1);
+  }
+};
+
+startServer();

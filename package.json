@@ -1,22 +1,38 @@
 {
   "name": "multi-vendor-ecommerce",
+  "private": true,
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
-  "workspaces":[
+  "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev:web":"npm run dev --workspace=apps/web",
-    "dev:api":"npm run dev --workspace=apps/api"
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "module",
+  "dependencies": {
+    "cookie-parser": "^1.4.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/cookie-parser": "^1.4.10",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0"
+  }
 }
