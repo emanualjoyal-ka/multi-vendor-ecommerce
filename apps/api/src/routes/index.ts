@@ -1,13 +1,10 @@
 import { Router } from "express";
-
-import { userRoutes } from "../modules/users";
-import { authRoutes } from "../modules/auth";
-import { productRoutes } from "../modules/products";
+import { userRoutes } from "../modules/users/index.js";
+import { authRoutes } from "../modules/auth/index.js";
 
 const router = Router();
 
 router.use("/auth", authRoutes);
-router.use("/users", userRoutes);
-router.use("/products", productRoutes);
+router.use("/user", userRoutes);
 
 export default router;

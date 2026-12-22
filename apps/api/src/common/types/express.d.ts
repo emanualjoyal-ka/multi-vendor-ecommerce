@@ -2,9 +2,10 @@ declare global {
   namespace Express {
     interface Request {
       user?: {
-        id: string;
-        email: string;
-        role: string;
+        user_id: string;
+        token_id:string;
+        role: string[];
+        tokenVersion:number;
       };
     }
   }

@@ -4,13 +4,14 @@ import { prisma } from '@ecommerce/database';
 import { env } from './config/env.js';
 import cookieParser from 'cookie-parser';
 import errorHandler from './middleware/error.middleware.js';
+import router from './routes/index.js';
 
 const app = express();
 
 app.use(
   cors({
     origin: env.CLIENT_URL,
-    credentials: true,
+    credentials: true
   })
 );
 
@@ -24,11 +25,11 @@ app.get('/api/v1/health', (_req, res) => {
   });
 });
 
-app.use("/api/v1", routes);
+app.use("/api/v1", router);
 
 
 // Test PostgreSQL through Prisma
-app.get('/api/users', async (req, res) => {
+app.get('/api/v1/users', async (req, res) => {
   try {
     const users = await prisma.user.findMany();
     res.json(users);

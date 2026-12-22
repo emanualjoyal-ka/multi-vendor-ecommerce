@@ -28,6 +28,8 @@ export type UserSessionMinAggregateOutputType = {
   id: string | null
   user_id: string | null
   refresh_token_hash: string | null
+  token_id: string | null
+  is_revoked: boolean | null
   expires_at: Date | null
   revoked_at: Date | null
   created_at: Date | null
@@ -37,6 +39,8 @@ export type UserSessionMaxAggregateOutputType = {
   id: string | null
   user_id: string | null
   refresh_token_hash: string | null
+  token_id: string | null
+  is_revoked: boolean | null
   expires_at: Date | null
   revoked_at: Date | null
   created_at: Date | null
@@ -46,6 +50,8 @@ export type UserSessionCountAggregateOutputType = {
   id: number
   user_id: number
   refresh_token_hash: number
+  token_id: number
+  is_revoked: number
   expires_at: number
   revoked_at: number
   created_at: number
@@ -57,6 +63,8 @@ export type UserSessionMinAggregateInputType = {
   id?: true
   user_id?: true
   refresh_token_hash?: true
+  token_id?: true
+  is_revoked?: true
   expires_at?: true
   revoked_at?: true
   created_at?: true
@@ -66,6 +74,8 @@ export type UserSessionMaxAggregateInputType = {
   id?: true
   user_id?: true
   refresh_token_hash?: true
+  token_id?: true
+  is_revoked?: true
   expires_at?: true
   revoked_at?: true
   created_at?: true
@@ -75,6 +85,8 @@ export type UserSessionCountAggregateInputType = {
   id?: true
   user_id?: true
   refresh_token_hash?: true
+  token_id?: true
+  is_revoked?: true
   expires_at?: true
   revoked_at?: true
   created_at?: true
@@ -157,6 +169,8 @@ export type UserSessionGroupByOutputType = {
   id: string
   user_id: string
   refresh_token_hash: string
+  token_id: string
+  is_revoked: boolean
   expires_at: Date
   revoked_at: Date | null
   created_at: Date
@@ -187,6 +201,8 @@ export type UserSessionWhereInput = {
   id?: Prisma.UuidFilter<"UserSession"> | string
   user_id?: Prisma.UuidFilter<"UserSession"> | string
   refresh_token_hash?: Prisma.StringFilter<"UserSession"> | string
+  token_id?: Prisma.StringFilter<"UserSession"> | string
+  is_revoked?: Prisma.BoolFilter<"UserSession"> | boolean
   expires_at?: Prisma.DateTimeFilter<"UserSession"> | Date | string
   revoked_at?: Prisma.DateTimeNullableFilter<"UserSession"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"UserSession"> | Date | string
@@ -197,6 +213,8 @@ export type UserSessionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   refresh_token_hash?: Prisma.SortOrder
+  token_id?: Prisma.SortOrder
+  is_revoked?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -210,6 +228,8 @@ export type UserSessionWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserSessionWhereInput | Prisma.UserSessionWhereInput[]
   user_id?: Prisma.UuidFilter<"UserSession"> | string
   refresh_token_hash?: Prisma.StringFilter<"UserSession"> | string
+  token_id?: Prisma.StringFilter<"UserSession"> | string
+  is_revoked?: Prisma.BoolFilter<"UserSession"> | boolean
   expires_at?: Prisma.DateTimeFilter<"UserSession"> | Date | string
   revoked_at?: Prisma.DateTimeNullableFilter<"UserSession"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"UserSession"> | Date | string
@@ -220,6 +240,8 @@ export type UserSessionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   refresh_token_hash?: Prisma.SortOrder
+  token_id?: Prisma.SortOrder
+  is_revoked?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -235,6 +257,8 @@ export type UserSessionScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"UserSession"> | string
   user_id?: Prisma.UuidWithAggregatesFilter<"UserSession"> | string
   refresh_token_hash?: Prisma.StringWithAggregatesFilter<"UserSession"> | string
+  token_id?: Prisma.StringWithAggregatesFilter<"UserSession"> | string
+  is_revoked?: Prisma.BoolWithAggregatesFilter<"UserSession"> | boolean
   expires_at?: Prisma.DateTimeWithAggregatesFilter<"UserSession"> | Date | string
   revoked_at?: Prisma.DateTimeNullableWithAggregatesFilter<"UserSession"> | Date | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"UserSession"> | Date | string
@@ -243,6 +267,8 @@ export type UserSessionScalarWhereWithAggregatesInput = {
 export type UserSessionCreateInput = {
   id?: string
   refresh_token_hash: string
+  token_id: string
+  is_revoked?: boolean
   expires_at: Date | string
   revoked_at?: Date | string | null
   created_at?: Date | string
@@ -253,6 +279,8 @@ export type UserSessionUncheckedCreateInput = {
   id?: string
   user_id: string
   refresh_token_hash: string
+  token_id: string
+  is_revoked?: boolean
   expires_at: Date | string
   revoked_at?: Date | string | null
   created_at?: Date | string
@@ -261,6 +289,8 @@ export type UserSessionUncheckedCreateInput = {
 export type UserSessionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   refresh_token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_id?: Prisma.StringFieldUpdateOperationsInput | string
+  is_revoked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -271,6 +301,8 @@ export type UserSessionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   refresh_token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_id?: Prisma.StringFieldUpdateOperationsInput | string
+  is_revoked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -280,6 +312,8 @@ export type UserSessionCreateManyInput = {
   id?: string
   user_id: string
   refresh_token_hash: string
+  token_id: string
+  is_revoked?: boolean
   expires_at: Date | string
   revoked_at?: Date | string | null
   created_at?: Date | string
@@ -288,6 +322,8 @@ export type UserSessionCreateManyInput = {
 export type UserSessionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   refresh_token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_id?: Prisma.StringFieldUpdateOperationsInput | string
+  is_revoked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -297,6 +333,8 @@ export type UserSessionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   refresh_token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_id?: Prisma.StringFieldUpdateOperationsInput | string
+  is_revoked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -316,6 +354,8 @@ export type UserSessionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   refresh_token_hash?: Prisma.SortOrder
+  token_id?: Prisma.SortOrder
+  is_revoked?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -325,6 +365,8 @@ export type UserSessionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   refresh_token_hash?: Prisma.SortOrder
+  token_id?: Prisma.SortOrder
+  is_revoked?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -334,6 +376,8 @@ export type UserSessionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   refresh_token_hash?: Prisma.SortOrder
+  token_id?: Prisma.SortOrder
+  is_revoked?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -384,6 +428,8 @@ export type UserSessionUncheckedUpdateManyWithoutUserNestedInput = {
 export type UserSessionCreateWithoutUserInput = {
   id?: string
   refresh_token_hash: string
+  token_id: string
+  is_revoked?: boolean
   expires_at: Date | string
   revoked_at?: Date | string | null
   created_at?: Date | string
@@ -392,6 +438,8 @@ export type UserSessionCreateWithoutUserInput = {
 export type UserSessionUncheckedCreateWithoutUserInput = {
   id?: string
   refresh_token_hash: string
+  token_id: string
+  is_revoked?: boolean
   expires_at: Date | string
   revoked_at?: Date | string | null
   created_at?: Date | string
@@ -430,6 +478,8 @@ export type UserSessionScalarWhereInput = {
   id?: Prisma.UuidFilter<"UserSession"> | string
   user_id?: Prisma.UuidFilter<"UserSession"> | string
   refresh_token_hash?: Prisma.StringFilter<"UserSession"> | string
+  token_id?: Prisma.StringFilter<"UserSession"> | string
+  is_revoked?: Prisma.BoolFilter<"UserSession"> | boolean
   expires_at?: Prisma.DateTimeFilter<"UserSession"> | Date | string
   revoked_at?: Prisma.DateTimeNullableFilter<"UserSession"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"UserSession"> | Date | string
@@ -438,6 +488,8 @@ export type UserSessionScalarWhereInput = {
 export type UserSessionCreateManyUserInput = {
   id?: string
   refresh_token_hash: string
+  token_id: string
+  is_revoked?: boolean
   expires_at: Date | string
   revoked_at?: Date | string | null
   created_at?: Date | string
@@ -446,6 +498,8 @@ export type UserSessionCreateManyUserInput = {
 export type UserSessionUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   refresh_token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_id?: Prisma.StringFieldUpdateOperationsInput | string
+  is_revoked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -454,6 +508,8 @@ export type UserSessionUpdateWithoutUserInput = {
 export type UserSessionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   refresh_token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_id?: Prisma.StringFieldUpdateOperationsInput | string
+  is_revoked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -462,6 +518,8 @@ export type UserSessionUncheckedUpdateWithoutUserInput = {
 export type UserSessionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   refresh_token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  token_id?: Prisma.StringFieldUpdateOperationsInput | string
+  is_revoked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -473,6 +531,8 @@ export type UserSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   user_id?: boolean
   refresh_token_hash?: boolean
+  token_id?: boolean
+  is_revoked?: boolean
   expires_at?: boolean
   revoked_at?: boolean
   created_at?: boolean
@@ -483,6 +543,8 @@ export type UserSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   user_id?: boolean
   refresh_token_hash?: boolean
+  token_id?: boolean
+  is_revoked?: boolean
   expires_at?: boolean
   revoked_at?: boolean
   created_at?: boolean
@@ -493,6 +555,8 @@ export type UserSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   user_id?: boolean
   refresh_token_hash?: boolean
+  token_id?: boolean
+  is_revoked?: boolean
   expires_at?: boolean
   revoked_at?: boolean
   created_at?: boolean
@@ -503,12 +567,14 @@ export type UserSessionSelectScalar = {
   id?: boolean
   user_id?: boolean
   refresh_token_hash?: boolean
+  token_id?: boolean
+  is_revoked?: boolean
   expires_at?: boolean
   revoked_at?: boolean
   created_at?: boolean
 }
 
-export type UserSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "refresh_token_hash" | "expires_at" | "revoked_at" | "created_at", ExtArgs["result"]["userSession"]>
+export type UserSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "refresh_token_hash" | "token_id" | "is_revoked" | "expires_at" | "revoked_at" | "created_at", ExtArgs["result"]["userSession"]>
 export type UserSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -528,6 +594,8 @@ export type $UserSessionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     user_id: string
     refresh_token_hash: string
+    token_id: string
+    is_revoked: boolean
     expires_at: Date
     revoked_at: Date | null
     created_at: Date
@@ -958,6 +1026,8 @@ export interface UserSessionFieldRefs {
   readonly id: Prisma.FieldRef<"UserSession", 'String'>
   readonly user_id: Prisma.FieldRef<"UserSession", 'String'>
   readonly refresh_token_hash: Prisma.FieldRef<"UserSession", 'String'>
+  readonly token_id: Prisma.FieldRef<"UserSession", 'String'>
+  readonly is_revoked: Prisma.FieldRef<"UserSession", 'Boolean'>
   readonly expires_at: Prisma.FieldRef<"UserSession", 'DateTime'>
   readonly revoked_at: Prisma.FieldRef<"UserSession", 'DateTime'>
   readonly created_at: Prisma.FieldRef<"UserSession", 'DateTime'>

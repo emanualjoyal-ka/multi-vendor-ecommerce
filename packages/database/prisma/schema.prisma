@@ -24,11 +24,33 @@ model User {
   password_hash      String             @db.VarChar(255)
   phone              String?            @db.VarChar(20)
   status             UserStatus         @default(ACTIVE)
+
+  // Email verification
+  is_email_verified  Boolean            @default(false)
   email_verified_at  DateTime?          @db.Timestamptz(6)
+  pending_email      String?            @db.VarChar(255)
+
+  // Login security
+  login_attempts     Int                @default(0)
+  lock_until         DateTime?          @db.Timestamptz(6)
+
+  // Password management
+  password_changed_at DateTime?         @db.Timestamptz(6)
+  token_version      Int                @default(0)
+
+  // Account management
+  is_deleted         Boolean            @default(false)
+  deleted_at         DateTime?          @db.Timestamptz(6)
+  is_active          Boolean            @default(true)
+
+  // Timestamps
   created_at         DateTime           @default(now()) @db.Timestamptz(6)
   updated_at         DateTime           @updatedAt @db.Timestamptz(6)
+
+  // Relations
   roles              UserRole[]
   sessions           UserSession[]
+  account_tokens     AccountToken[]
   seller_profile     SellerProfile?
   cart               Cart?
   orders             Order[]
@@ -41,8 +63,11 @@ model User {
   disputes           Dispute[]
   audit_logs         AuditLog[]
 
+  @@index([is_deleted])
+  @@index([is_active])
   @@map("users")
 }
+
 
 model Role {
   id          String     @id @default(uuid()) @db.Uuid
@@ -68,6 +93,8 @@ model UserSession {
   id                 String    @id @default(uuid()) @db.Uuid
   user_id            String    @db.Uuid
   refresh_token_hash String    @db.VarChar(255)
+  token_id           String    @db.VarChar(255)
+  is_revoked         Boolean   @default(false)
   expires_at         DateTime  @db.Timestamptz(6)
   revoked_at         DateTime? @db.Timestamptz(6)
   created_at         DateTime  @default(now()) @db.Timestamptz(6)
@@ -77,6 +104,32 @@ model UserSession {
   @@index([expires_at])
   @@map("user_sessions")
 }
+
+enum AccountTokenPurpose {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+  EMAIL_CHANGE
+}
+
+model AccountToken {
+  id         String              @id @default(uuid()) @db.Uuid
+  user_id    String              @db.Uuid
+  token_hash String              @unique @db.VarChar(255)
+  purpose    AccountTokenPurpose
+
+  expires_at DateTime            @db.Timestamptz(6)
+  used_at    DateTime?           @db.Timestamptz(6)
+
+  created_at DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at DateTime            @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, purpose, used_at])
+  @@index([expires_at])
+  @@map("account_tokens")
+}
+
 
 enum SellerVerificationStatus {
   PENDING

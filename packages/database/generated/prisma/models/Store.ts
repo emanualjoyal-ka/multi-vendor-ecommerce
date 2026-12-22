@@ -216,6 +216,7 @@ export type StoreWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"Store"> | Date | string
   products?: Prisma.ProductListRelationFilter
   seller?: Prisma.XOR<Prisma.SellerProfileScalarRelationFilter, Prisma.SellerProfileWhereInput>
+  suborders?: Prisma.SubOrderListRelationFilter
 }
 
 export type StoreOrderByWithRelationInput = {
@@ -230,6 +231,7 @@ export type StoreOrderByWithRelationInput = {
   updated_at?: Prisma.SortOrder
   products?: Prisma.ProductOrderByRelationAggregateInput
   seller?: Prisma.SellerProfileOrderByWithRelationInput
+  suborders?: Prisma.SubOrderOrderByRelationAggregateInput
 }
 
 export type StoreWhereUniqueInput = Prisma.AtLeast<{
@@ -247,6 +249,7 @@ export type StoreWhereUniqueInput = Prisma.AtLeast<{
   updated_at?: Prisma.DateTimeFilter<"Store"> | Date | string
   products?: Prisma.ProductListRelationFilter
   seller?: Prisma.XOR<Prisma.SellerProfileScalarRelationFilter, Prisma.SellerProfileWhereInput>
+  suborders?: Prisma.SubOrderListRelationFilter
 }, "id" | "slug">
 
 export type StoreOrderByWithAggregationInput = {
@@ -290,6 +293,7 @@ export type StoreCreateInput = {
   updated_at?: Date | string
   products?: Prisma.ProductCreateNestedManyWithoutStoreInput
   seller: Prisma.SellerProfileCreateNestedOneWithoutStoresInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateInput = {
@@ -303,6 +307,7 @@ export type StoreUncheckedCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutStoreInput
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUpdateInput = {
@@ -316,6 +321,7 @@ export type StoreUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUpdateManyWithoutStoreNestedInput
   seller?: Prisma.SellerProfileUpdateOneRequiredWithoutStoresNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateInput = {
@@ -329,6 +335,7 @@ export type StoreUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUncheckedUpdateManyWithoutStoreNestedInput
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreCreateManyInput = {
@@ -477,6 +484,20 @@ export type StoreUpdateOneRequiredWithoutProductsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StoreUpdateToOneWithWhereWithoutProductsInput, Prisma.StoreUpdateWithoutProductsInput>, Prisma.StoreUncheckedUpdateWithoutProductsInput>
 }
 
+export type StoreCreateNestedOneWithoutSubordersInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutSubordersInput, Prisma.StoreUncheckedCreateWithoutSubordersInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutSubordersInput
+  connect?: Prisma.StoreWhereUniqueInput
+}
+
+export type StoreUpdateOneRequiredWithoutSubordersNestedInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutSubordersInput, Prisma.StoreUncheckedCreateWithoutSubordersInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutSubordersInput
+  upsert?: Prisma.StoreUpsertWithoutSubordersInput
+  connect?: Prisma.StoreWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StoreUpdateToOneWithWhereWithoutSubordersInput, Prisma.StoreUpdateWithoutSubordersInput>, Prisma.StoreUncheckedUpdateWithoutSubordersInput>
+}
+
 export type StoreCreateWithoutSellerInput = {
   id?: string
   name: string
@@ -487,6 +508,7 @@ export type StoreCreateWithoutSellerInput = {
   created_at?: Date | string
   updated_at?: Date | string
   products?: Prisma.ProductCreateNestedManyWithoutStoreInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateWithoutSellerInput = {
@@ -499,6 +521,7 @@ export type StoreUncheckedCreateWithoutSellerInput = {
   created_at?: Date | string
   updated_at?: Date | string
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutStoreInput
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreCreateOrConnectWithoutSellerInput = {
@@ -552,6 +575,7 @@ export type StoreCreateWithoutProductsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   seller: Prisma.SellerProfileCreateNestedOneWithoutStoresInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateWithoutProductsInput = {
@@ -564,6 +588,7 @@ export type StoreUncheckedCreateWithoutProductsInput = {
   status?: $Enums.StoreStatus
   created_at?: Date | string
   updated_at?: Date | string
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreCreateOrConnectWithoutProductsInput = {
@@ -592,6 +617,7 @@ export type StoreUpdateWithoutProductsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seller?: Prisma.SellerProfileUpdateOneRequiredWithoutStoresNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateWithoutProductsInput = {
@@ -604,6 +630,75 @@ export type StoreUncheckedUpdateWithoutProductsInput = {
   status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutStoreNestedInput
+}
+
+export type StoreCreateWithoutSubordersInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  logo_url?: string | null
+  status?: $Enums.StoreStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  products?: Prisma.ProductCreateNestedManyWithoutStoreInput
+  seller: Prisma.SellerProfileCreateNestedOneWithoutStoresInput
+}
+
+export type StoreUncheckedCreateWithoutSubordersInput = {
+  id?: string
+  seller_id: string
+  name: string
+  slug: string
+  description?: string | null
+  logo_url?: string | null
+  status?: $Enums.StoreStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutStoreInput
+}
+
+export type StoreCreateOrConnectWithoutSubordersInput = {
+  where: Prisma.StoreWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoreCreateWithoutSubordersInput, Prisma.StoreUncheckedCreateWithoutSubordersInput>
+}
+
+export type StoreUpsertWithoutSubordersInput = {
+  update: Prisma.XOR<Prisma.StoreUpdateWithoutSubordersInput, Prisma.StoreUncheckedUpdateWithoutSubordersInput>
+  create: Prisma.XOR<Prisma.StoreCreateWithoutSubordersInput, Prisma.StoreUncheckedCreateWithoutSubordersInput>
+  where?: Prisma.StoreWhereInput
+}
+
+export type StoreUpdateToOneWithWhereWithoutSubordersInput = {
+  where?: Prisma.StoreWhereInput
+  data: Prisma.XOR<Prisma.StoreUpdateWithoutSubordersInput, Prisma.StoreUncheckedUpdateWithoutSubordersInput>
+}
+
+export type StoreUpdateWithoutSubordersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  products?: Prisma.ProductUpdateManyWithoutStoreNestedInput
+  seller?: Prisma.SellerProfileUpdateOneRequiredWithoutStoresNestedInput
+}
+
+export type StoreUncheckedUpdateWithoutSubordersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  seller_id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  products?: Prisma.ProductUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreCreateManySellerInput = {
@@ -627,6 +722,7 @@ export type StoreUpdateWithoutSellerInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUpdateManyWithoutStoreNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateWithoutSellerInput = {
@@ -639,6 +735,7 @@ export type StoreUncheckedUpdateWithoutSellerInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUncheckedUpdateManyWithoutStoreNestedInput
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateManyWithoutSellerInput = {
@@ -659,10 +756,12 @@ export type StoreUncheckedUpdateManyWithoutSellerInput = {
 
 export type StoreCountOutputType = {
   products: number
+  suborders: number
 }
 
 export type StoreCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | StoreCountOutputTypeCountProductsArgs
+  suborders?: boolean | StoreCountOutputTypeCountSubordersArgs
 }
 
 /**
@@ -682,6 +781,13 @@ export type StoreCountOutputTypeCountProductsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.ProductWhereInput
 }
 
+/**
+ * StoreCountOutputType without action
+ */
+export type StoreCountOutputTypeCountSubordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubOrderWhereInput
+}
+
 
 export type StoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -695,6 +801,7 @@ export type StoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updated_at?: boolean
   products?: boolean | Prisma.Store$productsArgs<ExtArgs>
   seller?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
+  suborders?: boolean | Prisma.Store$subordersArgs<ExtArgs>
   _count?: boolean | Prisma.StoreCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["store"]>
 
@@ -740,6 +847,7 @@ export type StoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type StoreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | Prisma.Store$productsArgs<ExtArgs>
   seller?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
+  suborders?: boolean | Prisma.Store$subordersArgs<ExtArgs>
   _count?: boolean | Prisma.StoreCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StoreIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -754,6 +862,7 @@ export type $StorePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     products: Prisma.$ProductPayload<ExtArgs>[]
     seller: Prisma.$SellerProfilePayload<ExtArgs>
+    suborders: Prisma.$SubOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1161,6 +1270,7 @@ export interface Prisma__StoreClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   products<T extends Prisma.Store$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   seller<T extends Prisma.SellerProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SellerProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__SellerProfileClient<runtime.Types.Result.GetResult<Prisma.$SellerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  suborders<T extends Prisma.Store$subordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$subordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1621,6 +1731,30 @@ export type Store$productsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
+}
+
+/**
+ * Store.suborders
+ */
+export type Store$subordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SubOrder
+   */
+  select?: Prisma.SubOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SubOrder
+   */
+  omit?: Prisma.SubOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubOrderInclude<ExtArgs> | null
+  where?: Prisma.SubOrderWhereInput
+  orderBy?: Prisma.SubOrderOrderByWithRelationInput | Prisma.SubOrderOrderByWithRelationInput[]
+  cursor?: Prisma.SubOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubOrderScalarFieldEnum | Prisma.SubOrderScalarFieldEnum[]
 }
 
 /**

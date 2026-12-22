@@ -291,6 +291,10 @@ export type ProductWhereInput = {
   inventory?: Prisma.InventoryListRelationFilter
   reservations?: Prisma.InventoryReservationListRelationFilter
   movements?: Prisma.InventoryMovementListRelationFilter
+  cart_items?: Prisma.CartItemListRelationFilter
+  order_items?: Prisma.OrderItemListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
+  wishlist_items?: Prisma.WishlistItemListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
@@ -314,6 +318,10 @@ export type ProductOrderByWithRelationInput = {
   inventory?: Prisma.InventoryOrderByRelationAggregateInput
   reservations?: Prisma.InventoryReservationOrderByRelationAggregateInput
   movements?: Prisma.InventoryMovementOrderByRelationAggregateInput
+  cart_items?: Prisma.CartItemOrderByRelationAggregateInput
+  order_items?: Prisma.OrderItemOrderByRelationAggregateInput
+  reviews?: Prisma.ReviewOrderByRelationAggregateInput
+  wishlist_items?: Prisma.WishlistItemOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -342,6 +350,10 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   inventory?: Prisma.InventoryListRelationFilter
   reservations?: Prisma.InventoryReservationListRelationFilter
   movements?: Prisma.InventoryMovementListRelationFilter
+  cart_items?: Prisma.CartItemListRelationFilter
+  order_items?: Prisma.OrderItemListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
+  wishlist_items?: Prisma.WishlistItemListRelationFilter
 }, "id" | "store_id_sku" | "store_id_slug">
 
 export type ProductOrderByWithAggregationInput = {
@@ -403,6 +415,10 @@ export type ProductCreateInput = {
   inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
@@ -424,6 +440,10 @@ export type ProductUncheckedCreateInput = {
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -445,6 +465,10 @@ export type ProductUpdateInput = {
   inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
@@ -466,6 +490,10 @@ export type ProductUncheckedUpdateInput = {
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
@@ -771,6 +799,62 @@ export type ProductUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutMovementsInput, Prisma.ProductUpdateWithoutMovementsInput>, Prisma.ProductUncheckedUpdateWithoutMovementsInput>
 }
 
+export type ProductCreateNestedOneWithoutCart_itemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCart_itemsInput, Prisma.ProductUncheckedCreateWithoutCart_itemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCart_itemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutCart_itemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCart_itemsInput, Prisma.ProductUncheckedCreateWithoutCart_itemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCart_itemsInput
+  upsert?: Prisma.ProductUpsertWithoutCart_itemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutCart_itemsInput, Prisma.ProductUpdateWithoutCart_itemsInput>, Prisma.ProductUncheckedUpdateWithoutCart_itemsInput>
+}
+
+export type ProductCreateNestedOneWithoutOrder_itemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutOrder_itemsInput, Prisma.ProductUncheckedCreateWithoutOrder_itemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutOrder_itemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutOrder_itemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutOrder_itemsInput, Prisma.ProductUncheckedCreateWithoutOrder_itemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutOrder_itemsInput
+  upsert?: Prisma.ProductUpsertWithoutOrder_itemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutOrder_itemsInput, Prisma.ProductUpdateWithoutOrder_itemsInput>, Prisma.ProductUncheckedUpdateWithoutOrder_itemsInput>
+}
+
+export type ProductCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutReviewsInput, Prisma.ProductUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutReviewsInput, Prisma.ProductUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.ProductUpsertWithoutReviewsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutReviewsInput, Prisma.ProductUpdateWithoutReviewsInput>, Prisma.ProductUncheckedUpdateWithoutReviewsInput>
+}
+
+export type ProductCreateNestedOneWithoutWishlist_itemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutWishlist_itemsInput, Prisma.ProductUncheckedCreateWithoutWishlist_itemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutWishlist_itemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutWishlist_itemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutWishlist_itemsInput, Prisma.ProductUncheckedCreateWithoutWishlist_itemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutWishlist_itemsInput
+  upsert?: Prisma.ProductUpsertWithoutWishlist_itemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutWishlist_itemsInput, Prisma.ProductUpdateWithoutWishlist_itemsInput>, Prisma.ProductUncheckedUpdateWithoutWishlist_itemsInput>
+}
+
 export type ProductCreateWithoutStoreInput = {
   id?: string
   name: string
@@ -789,6 +873,10 @@ export type ProductCreateWithoutStoreInput = {
   inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutStoreInput = {
@@ -809,6 +897,10 @@ export type ProductUncheckedCreateWithoutStoreInput = {
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutStoreInput = {
@@ -874,6 +966,10 @@ export type ProductCreateWithoutCategoryInput = {
   inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -894,6 +990,10 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -940,6 +1040,10 @@ export type ProductCreateWithoutImagesInput = {
   inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutImagesInput = {
@@ -960,6 +1064,10 @@ export type ProductUncheckedCreateWithoutImagesInput = {
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutImagesInput = {
@@ -996,6 +1104,10 @@ export type ProductUpdateWithoutImagesInput = {
   inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutImagesInput = {
@@ -1016,6 +1128,10 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutVariantsInput = {
@@ -1036,6 +1152,10 @@ export type ProductCreateWithoutVariantsInput = {
   inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutVariantsInput = {
@@ -1056,6 +1176,10 @@ export type ProductUncheckedCreateWithoutVariantsInput = {
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutVariantsInput = {
@@ -1092,6 +1216,10 @@ export type ProductUpdateWithoutVariantsInput = {
   inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutVariantsInput = {
@@ -1112,6 +1240,10 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutInventoryInput = {
@@ -1132,6 +1264,10 @@ export type ProductCreateWithoutInventoryInput = {
   variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutInventoryInput = {
@@ -1152,6 +1288,10 @@ export type ProductUncheckedCreateWithoutInventoryInput = {
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutInventoryInput = {
@@ -1188,6 +1328,10 @@ export type ProductUpdateWithoutInventoryInput = {
   variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutInventoryInput = {
@@ -1208,6 +1352,10 @@ export type ProductUncheckedUpdateWithoutInventoryInput = {
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutReservationsInput = {
@@ -1228,6 +1376,10 @@ export type ProductCreateWithoutReservationsInput = {
   variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutReservationsInput = {
@@ -1248,6 +1400,10 @@ export type ProductUncheckedCreateWithoutReservationsInput = {
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
   movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutReservationsInput = {
@@ -1284,6 +1440,10 @@ export type ProductUpdateWithoutReservationsInput = {
   variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutReservationsInput = {
@@ -1304,6 +1464,10 @@ export type ProductUncheckedUpdateWithoutReservationsInput = {
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutMovementsInput = {
@@ -1324,6 +1488,10 @@ export type ProductCreateWithoutMovementsInput = {
   variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutMovementsInput = {
@@ -1344,6 +1512,10 @@ export type ProductUncheckedCreateWithoutMovementsInput = {
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutMovementsInput = {
@@ -1380,6 +1552,10 @@ export type ProductUpdateWithoutMovementsInput = {
   variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutMovementsInput = {
@@ -1400,6 +1576,458 @@ export type ProductUncheckedUpdateWithoutMovementsInput = {
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutCart_itemsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  store: Prisma.StoreCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutCart_itemsInput = {
+  id?: string
+  store_id: string
+  category_id?: string | null
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutCart_itemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutCart_itemsInput, Prisma.ProductUncheckedCreateWithoutCart_itemsInput>
+}
+
+export type ProductUpsertWithoutCart_itemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutCart_itemsInput, Prisma.ProductUncheckedUpdateWithoutCart_itemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutCart_itemsInput, Prisma.ProductUncheckedCreateWithoutCart_itemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutCart_itemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutCart_itemsInput, Prisma.ProductUncheckedUpdateWithoutCart_itemsInput>
+}
+
+export type ProductUpdateWithoutCart_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  store?: Prisma.StoreUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutCart_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  store_id?: Prisma.StringFieldUpdateOperationsInput | string
+  category_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutOrder_itemsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  store: Prisma.StoreCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutOrder_itemsInput = {
+  id?: string
+  store_id: string
+  category_id?: string | null
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutOrder_itemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutOrder_itemsInput, Prisma.ProductUncheckedCreateWithoutOrder_itemsInput>
+}
+
+export type ProductUpsertWithoutOrder_itemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutOrder_itemsInput, Prisma.ProductUncheckedUpdateWithoutOrder_itemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutOrder_itemsInput, Prisma.ProductUncheckedCreateWithoutOrder_itemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutOrder_itemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutOrder_itemsInput, Prisma.ProductUncheckedUpdateWithoutOrder_itemsInput>
+}
+
+export type ProductUpdateWithoutOrder_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  store?: Prisma.StoreUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutOrder_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  store_id?: Prisma.StringFieldUpdateOperationsInput | string
+  category_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutReviewsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  store: Prisma.StoreCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  store_id: string
+  category_id?: string | null
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  wishlist_items?: Prisma.WishlistItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutReviewsInput, Prisma.ProductUncheckedCreateWithoutReviewsInput>
+}
+
+export type ProductUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutReviewsInput, Prisma.ProductUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutReviewsInput, Prisma.ProductUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutReviewsInput, Prisma.ProductUncheckedUpdateWithoutReviewsInput>
+}
+
+export type ProductUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  store?: Prisma.StoreUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  store_id?: Prisma.StringFieldUpdateOperationsInput | string
+  category_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutWishlist_itemsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  store: Prisma.StoreCreateNestedOneWithoutProductsInput
+  category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutWishlist_itemsInput = {
+  id?: string
+  store_id: string
+  category_id?: string | null
+  name: string
+  slug: string
+  description?: string | null
+  sku: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.ProductStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutProductInput
+  reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutProductInput
+  movements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutWishlist_itemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutWishlist_itemsInput, Prisma.ProductUncheckedCreateWithoutWishlist_itemsInput>
+}
+
+export type ProductUpsertWithoutWishlist_itemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutWishlist_itemsInput, Prisma.ProductUncheckedUpdateWithoutWishlist_itemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutWishlist_itemsInput, Prisma.ProductUncheckedCreateWithoutWishlist_itemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutWishlist_itemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutWishlist_itemsInput, Prisma.ProductUncheckedUpdateWithoutWishlist_itemsInput>
+}
+
+export type ProductUpdateWithoutWishlist_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  store?: Prisma.StoreUpdateOneRequiredWithoutProductsNestedInput
+  category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutWishlist_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  store_id?: Prisma.StringFieldUpdateOperationsInput | string
+  category_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compare_at_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
+  reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
+  movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyStoreInput = {
@@ -1435,6 +2063,10 @@ export type ProductUpdateWithoutStoreInput = {
   inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutStoreInput = {
@@ -1455,6 +2087,10 @@ export type ProductUncheckedUpdateWithoutStoreInput = {
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutStoreInput = {
@@ -1505,6 +2141,10 @@ export type ProductUpdateWithoutCategoryInput = {
   inventory?: Prisma.InventoryUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -1525,6 +2165,10 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutProductNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutProductNestedInput
   movements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
+  wishlist_items?: Prisma.WishlistItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -1553,6 +2197,10 @@ export type ProductCountOutputType = {
   inventory: number
   reservations: number
   movements: number
+  cart_items: number
+  order_items: number
+  reviews: number
+  wishlist_items: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1561,6 +2209,10 @@ export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   inventory?: boolean | ProductCountOutputTypeCountInventoryArgs
   reservations?: boolean | ProductCountOutputTypeCountReservationsArgs
   movements?: boolean | ProductCountOutputTypeCountMovementsArgs
+  cart_items?: boolean | ProductCountOutputTypeCountCart_itemsArgs
+  order_items?: boolean | ProductCountOutputTypeCountOrder_itemsArgs
+  reviews?: boolean | ProductCountOutputTypeCountReviewsArgs
+  wishlist_items?: boolean | ProductCountOutputTypeCountWishlist_itemsArgs
 }
 
 /**
@@ -1608,6 +2260,34 @@ export type ProductCountOutputTypeCountMovementsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.InventoryMovementWhereInput
 }
 
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountCart_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CartItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountOrder_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountWishlist_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WishlistItemWhereInput
+}
+
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1630,6 +2310,10 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   inventory?: boolean | Prisma.Product$inventoryArgs<ExtArgs>
   reservations?: boolean | Prisma.Product$reservationsArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
+  cart_items?: boolean | Prisma.Product$cart_itemsArgs<ExtArgs>
+  order_items?: boolean | Prisma.Product$order_itemsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Product$reviewsArgs<ExtArgs>
+  wishlist_items?: boolean | Prisma.Product$wishlist_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1694,6 +2378,10 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   inventory?: boolean | Prisma.Product$inventoryArgs<ExtArgs>
   reservations?: boolean | Prisma.Product$reservationsArgs<ExtArgs>
   movements?: boolean | Prisma.Product$movementsArgs<ExtArgs>
+  cart_items?: boolean | Prisma.Product$cart_itemsArgs<ExtArgs>
+  order_items?: boolean | Prisma.Product$order_itemsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Product$reviewsArgs<ExtArgs>
+  wishlist_items?: boolean | Prisma.Product$wishlist_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1715,6 +2403,10 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     inventory: Prisma.$InventoryPayload<ExtArgs>[]
     reservations: Prisma.$InventoryReservationPayload<ExtArgs>[]
     movements: Prisma.$InventoryMovementPayload<ExtArgs>[]
+    cart_items: Prisma.$CartItemPayload<ExtArgs>[]
+    order_items: Prisma.$OrderItemPayload<ExtArgs>[]
+    reviews: Prisma.$ReviewPayload<ExtArgs>[]
+    wishlist_items: Prisma.$WishlistItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2131,6 +2823,10 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   inventory<T extends Prisma.Product$inventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$inventoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reservations<T extends Prisma.Product$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.Product$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cart_items<T extends Prisma.Product$cart_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$cart_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  order_items<T extends Prisma.Product$order_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$order_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.Product$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wishlist_items<T extends Prisma.Product$wishlist_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$wishlist_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WishlistItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2710,6 +3406,102 @@ export type Product$movementsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.InventoryMovementScalarFieldEnum | Prisma.InventoryMovementScalarFieldEnum[]
+}
+
+/**
+ * Product.cart_items
+ */
+export type Product$cart_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CartItem
+   */
+  select?: Prisma.CartItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CartItem
+   */
+  omit?: Prisma.CartItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CartItemInclude<ExtArgs> | null
+  where?: Prisma.CartItemWhereInput
+  orderBy?: Prisma.CartItemOrderByWithRelationInput | Prisma.CartItemOrderByWithRelationInput[]
+  cursor?: Prisma.CartItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CartItemScalarFieldEnum | Prisma.CartItemScalarFieldEnum[]
+}
+
+/**
+ * Product.order_items
+ */
+export type Product$order_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrderItem
+   */
+  select?: Prisma.OrderItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrderItem
+   */
+  omit?: Prisma.OrderItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderItemInclude<ExtArgs> | null
+  where?: Prisma.OrderItemWhereInput
+  orderBy?: Prisma.OrderItemOrderByWithRelationInput | Prisma.OrderItemOrderByWithRelationInput[]
+  cursor?: Prisma.OrderItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
+}
+
+/**
+ * Product.reviews
+ */
+export type Product$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
+ * Product.wishlist_items
+ */
+export type Product$wishlist_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WishlistItem
+   */
+  select?: Prisma.WishlistItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WishlistItem
+   */
+  omit?: Prisma.WishlistItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WishlistItemInclude<ExtArgs> | null
+  where?: Prisma.WishlistItemWhereInput
+  orderBy?: Prisma.WishlistItemOrderByWithRelationInput | Prisma.WishlistItemOrderByWithRelationInput[]
+  cursor?: Prisma.WishlistItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WishlistItemScalarFieldEnum | Prisma.WishlistItemScalarFieldEnum[]
 }
 
 /**

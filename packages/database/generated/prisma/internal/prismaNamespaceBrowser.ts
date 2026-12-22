@@ -55,6 +55,7 @@ export const ModelName = {
   Role: 'Role',
   UserRole: 'UserRole',
   UserSession: 'UserSession',
+  AccountToken: 'AccountToken',
   SellerProfile: 'SellerProfile',
   Store: 'Store',
   Category: 'Category',
@@ -63,7 +64,29 @@ export const ModelName = {
   ProductVariant: 'ProductVariant',
   Inventory: 'Inventory',
   InventoryReservation: 'InventoryReservation',
-  InventoryMovement: 'InventoryMovement'
+  InventoryMovement: 'InventoryMovement',
+  Cart: 'Cart',
+  CartItem: 'CartItem',
+  Order: 'Order',
+  SubOrder: 'SubOrder',
+  OrderItem: 'OrderItem',
+  OrderEvent: 'OrderEvent',
+  Payment: 'Payment',
+  Refund: 'Refund',
+  CommissionRule: 'CommissionRule',
+  SellerLedgerEntry: 'SellerLedgerEntry',
+  Payout: 'Payout',
+  Address: 'Address',
+  Shipment: 'Shipment',
+  ShipmentEvent: 'ShipmentEvent',
+  Review: 'Review',
+  Wishlist: 'Wishlist',
+  WishlistItem: 'WishlistItem',
+  Notification: 'Notification',
+  Coupon: 'Coupon',
+  CouponRedemption: 'CouponRedemption',
+  Dispute: 'Dispute',
+  AuditLog: 'AuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -89,7 +112,16 @@ export const UserScalarFieldEnum = {
   password_hash: 'password_hash',
   phone: 'phone',
   status: 'status',
+  is_email_verified: 'is_email_verified',
   email_verified_at: 'email_verified_at',
+  pending_email: 'pending_email',
+  login_attempts: 'login_attempts',
+  lock_until: 'lock_until',
+  password_changed_at: 'password_changed_at',
+  token_version: 'token_version',
+  is_deleted: 'is_deleted',
+  deleted_at: 'deleted_at',
+  is_active: 'is_active',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -118,12 +150,28 @@ export const UserSessionScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
   refresh_token_hash: 'refresh_token_hash',
+  token_id: 'token_id',
+  is_revoked: 'is_revoked',
   expires_at: 'expires_at',
   revoked_at: 'revoked_at',
   created_at: 'created_at'
 } as const
 
 export type UserSessionScalarFieldEnum = (typeof UserSessionScalarFieldEnum)[keyof typeof UserSessionScalarFieldEnum]
+
+
+export const AccountTokenScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  token_hash: 'token_hash',
+  purpose: 'purpose',
+  expires_at: 'expires_at',
+  used_at: 'used_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AccountTokenScalarFieldEnum = (typeof AccountTokenScalarFieldEnum)[keyof typeof AccountTokenScalarFieldEnum]
 
 
 export const SellerProfileScalarFieldEnum = {
@@ -252,6 +300,331 @@ export const InventoryMovementScalarFieldEnum = {
 export type InventoryMovementScalarFieldEnum = (typeof InventoryMovementScalarFieldEnum)[keyof typeof InventoryMovementScalarFieldEnum]
 
 
+export const CartScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type CartScalarFieldEnum = (typeof CartScalarFieldEnum)[keyof typeof CartScalarFieldEnum]
+
+
+export const CartItemScalarFieldEnum = {
+  id: 'id',
+  cart_id: 'cart_id',
+  product_id: 'product_id',
+  product_variant_id: 'product_variant_id',
+  quantity: 'quantity',
+  created_at: 'created_at'
+} as const
+
+export type CartItemScalarFieldEnum = (typeof CartItemScalarFieldEnum)[keyof typeof CartItemScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  order_number: 'order_number',
+  user_id: 'user_id',
+  subtotal: 'subtotal',
+  shipping_total: 'shipping_total',
+  tax_total: 'tax_total',
+  discount_total: 'discount_total',
+  grand_total: 'grand_total',
+  currency: 'currency',
+  status: 'status',
+  shipping_address: 'shipping_address',
+  billing_address: 'billing_address',
+  created_at: 'created_at'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const SubOrderScalarFieldEnum = {
+  id: 'id',
+  order_id: 'order_id',
+  seller_id: 'seller_id',
+  store_id: 'store_id',
+  subtotal: 'subtotal',
+  shipping_total: 'shipping_total',
+  tax_total: 'tax_total',
+  commission_amount: 'commission_amount',
+  seller_net_amount: 'seller_net_amount',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type SubOrderScalarFieldEnum = (typeof SubOrderScalarFieldEnum)[keyof typeof SubOrderScalarFieldEnum]
+
+
+export const OrderItemScalarFieldEnum = {
+  id: 'id',
+  suborder_id: 'suborder_id',
+  product_id: 'product_id',
+  product_variant_id: 'product_variant_id',
+  product_name_snapshot: 'product_name_snapshot',
+  sku_snapshot: 'sku_snapshot',
+  unit_price: 'unit_price',
+  quantity: 'quantity',
+  tax_amount: 'tax_amount',
+  discount_amount: 'discount_amount',
+  total_amount: 'total_amount',
+  product_attributes_snapshot: 'product_attributes_snapshot'
+} as const
+
+export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const OrderEventScalarFieldEnum = {
+  id: 'id',
+  order_id: 'order_id',
+  suborder_id: 'suborder_id',
+  event_type: 'event_type',
+  previous_status: 'previous_status',
+  new_status: 'new_status',
+  actor_id: 'actor_id',
+  metadata: 'metadata',
+  created_at: 'created_at'
+} as const
+
+export type OrderEventScalarFieldEnum = (typeof OrderEventScalarFieldEnum)[keyof typeof OrderEventScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  order_id: 'order_id',
+  provider: 'provider',
+  provider_order_id: 'provider_order_id',
+  provider_payment_id: 'provider_payment_id',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  idempotency_key: 'idempotency_key',
+  refunded_amount: 'refunded_amount',
+  refund_pending_amount: 'refund_pending_amount',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const RefundScalarFieldEnum = {
+  id: 'id',
+  payment_id: 'payment_id',
+  order_id: 'order_id',
+  amount: 'amount',
+  reason: 'reason',
+  provider_refund_id: 'provider_refund_id',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum]
+
+
+export const CommissionRuleScalarFieldEnum = {
+  id: 'id',
+  category_id: 'category_id',
+  rate_percentage: 'rate_percentage',
+  fixed_fee: 'fixed_fee',
+  effective_from: 'effective_from',
+  effective_until: 'effective_until',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnum)[keyof typeof CommissionRuleScalarFieldEnum]
+
+
+export const SellerLedgerEntryScalarFieldEnum = {
+  id: 'id',
+  seller_id: 'seller_id',
+  suborder_id: 'suborder_id',
+  payout_id: 'payout_id',
+  entry_type: 'entry_type',
+  amount: 'amount',
+  currency: 'currency',
+  reference_id: 'reference_id',
+  created_at: 'created_at'
+} as const
+
+export type SellerLedgerEntryScalarFieldEnum = (typeof SellerLedgerEntryScalarFieldEnum)[keyof typeof SellerLedgerEntryScalarFieldEnum]
+
+
+export const PayoutScalarFieldEnum = {
+  id: 'id',
+  seller_id: 'seller_id',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  provider_reference: 'provider_reference',
+  requested_at: 'requested_at',
+  processed_at: 'processed_at'
+} as const
+
+export type PayoutScalarFieldEnum = (typeof PayoutScalarFieldEnum)[keyof typeof PayoutScalarFieldEnum]
+
+
+export const AddressScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  full_name: 'full_name',
+  phone: 'phone',
+  line1: 'line1',
+  line2: 'line2',
+  city: 'city',
+  state: 'state',
+  postal_code: 'postal_code',
+  country: 'country',
+  is_default: 'is_default',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
+
+
+export const ShipmentScalarFieldEnum = {
+  id: 'id',
+  suborder_id: 'suborder_id',
+  tracking_number: 'tracking_number',
+  carrier: 'carrier',
+  status: 'status',
+  shipped_at: 'shipped_at',
+  delivered_at: 'delivered_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type ShipmentScalarFieldEnum = (typeof ShipmentScalarFieldEnum)[keyof typeof ShipmentScalarFieldEnum]
+
+
+export const ShipmentEventScalarFieldEnum = {
+  id: 'id',
+  shipment_id: 'shipment_id',
+  status: 'status',
+  location: 'location',
+  description: 'description',
+  event_time: 'event_time',
+  created_at: 'created_at'
+} as const
+
+export type ShipmentEventScalarFieldEnum = (typeof ShipmentEventScalarFieldEnum)[keyof typeof ShipmentEventScalarFieldEnum]
+
+
+export const ReviewScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  product_id: 'product_id',
+  rating: 'rating',
+  comment: 'comment',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const WishlistScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type WishlistScalarFieldEnum = (typeof WishlistScalarFieldEnum)[keyof typeof WishlistScalarFieldEnum]
+
+
+export const WishlistItemScalarFieldEnum = {
+  id: 'id',
+  wishlist_id: 'wishlist_id',
+  product_id: 'product_id',
+  created_at: 'created_at'
+} as const
+
+export type WishlistItemScalarFieldEnum = (typeof WishlistItemScalarFieldEnum)[keyof typeof WishlistItemScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  read_at: 'read_at',
+  created_at: 'created_at'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const CouponScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  discount_type: 'discount_type',
+  discount_value: 'discount_value',
+  min_order_amount: 'min_order_amount',
+  max_discount: 'max_discount',
+  usage_limit: 'usage_limit',
+  per_user_limit: 'per_user_limit',
+  starts_at: 'starts_at',
+  expiry: 'expiry',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type CouponScalarFieldEnum = (typeof CouponScalarFieldEnum)[keyof typeof CouponScalarFieldEnum]
+
+
+export const CouponRedemptionScalarFieldEnum = {
+  id: 'id',
+  coupon_id: 'coupon_id',
+  user_id: 'user_id',
+  order_id: 'order_id',
+  discount_amount: 'discount_amount',
+  created_at: 'created_at'
+} as const
+
+export type CouponRedemptionScalarFieldEnum = (typeof CouponRedemptionScalarFieldEnum)[keyof typeof CouponRedemptionScalarFieldEnum]
+
+
+export const DisputeScalarFieldEnum = {
+  id: 'id',
+  order_id: 'order_id',
+  user_id: 'user_id',
+  seller_id: 'seller_id',
+  status: 'status',
+  reason: 'reason',
+  description: 'description',
+  resolution: 'resolution',
+  resolved_at: 'resolved_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type DisputeScalarFieldEnum = (typeof DisputeScalarFieldEnum)[keyof typeof DisputeScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  actor_id: 'actor_id',
+  action: 'action',
+  entity_type: 'entity_type',
+  entity_id: 'entity_id',
+  metadata: 'metadata',
+  ip_address: 'ip_address',
+  user_agent: 'user_agent',
+  created_at: 'created_at'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -265,6 +638,14 @@ export const JsonNullValueInput = {
 } as const
 
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {

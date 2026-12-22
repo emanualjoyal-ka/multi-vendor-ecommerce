@@ -1,0 +1,17 @@
+import {Router} from "express"
+import * as authController from "../controllers/auth.controller.js"
+import { validate } from "../../../middleware/validation.middleware.js";
+import { loginSchema, registerSchema } from "@repo/validation"
+import { authenticate } from "../../../middleware/auth.middleware.js";
+
+const router=Router()
+
+router.post("/register-customer",validate(registerSchema),authController.registerCustomer)
+router.post("/login",validate(loginSchema),authController.loginUser)
+router.get("/me",authenticate,authController.getCurrentUser)
+router.post("/refresh-token",authController.handleRefreshToken)
+router.post("/logout",authController.logoutUser)
+router.post("/logout-sessions",authenticate,authController.logoutAllSessions)
+router.post("/logout-session/:sessionId",authenticate,authController.logoutSession)
+
+export default router;

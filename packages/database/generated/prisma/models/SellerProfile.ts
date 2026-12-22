@@ -224,6 +224,10 @@ export type SellerProfileWhereInput = {
   created_at?: Prisma.DateTimeFilter<"SellerProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   stores?: Prisma.StoreListRelationFilter
+  suborders?: Prisma.SubOrderListRelationFilter
+  ledger_entries?: Prisma.SellerLedgerEntryListRelationFilter
+  payouts?: Prisma.PayoutListRelationFilter
+  disputes?: Prisma.DisputeListRelationFilter
 }
 
 export type SellerProfileOrderByWithRelationInput = {
@@ -239,6 +243,10 @@ export type SellerProfileOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   stores?: Prisma.StoreOrderByRelationAggregateInput
+  suborders?: Prisma.SubOrderOrderByRelationAggregateInput
+  ledger_entries?: Prisma.SellerLedgerEntryOrderByRelationAggregateInput
+  payouts?: Prisma.PayoutOrderByRelationAggregateInput
+  disputes?: Prisma.DisputeOrderByRelationAggregateInput
 }
 
 export type SellerProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -257,6 +265,10 @@ export type SellerProfileWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"SellerProfile"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   stores?: Prisma.StoreListRelationFilter
+  suborders?: Prisma.SubOrderListRelationFilter
+  ledger_entries?: Prisma.SellerLedgerEntryListRelationFilter
+  payouts?: Prisma.PayoutListRelationFilter
+  disputes?: Prisma.DisputeListRelationFilter
 }, "id" | "user_id">
 
 export type SellerProfileOrderByWithAggregationInput = {
@@ -303,6 +315,10 @@ export type SellerProfileCreateInput = {
   created_at?: Date | string
   user: Prisma.UserCreateNestedOneWithoutSeller_profileInput
   stores?: Prisma.StoreCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeCreateNestedManyWithoutSellerInput
 }
 
 export type SellerProfileUncheckedCreateInput = {
@@ -317,6 +333,10 @@ export type SellerProfileUncheckedCreateInput = {
   approved_at?: Date | string | null
   created_at?: Date | string
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeUncheckedCreateNestedManyWithoutSellerInput
 }
 
 export type SellerProfileUpdateInput = {
@@ -331,6 +351,10 @@ export type SellerProfileUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutSeller_profileNestedInput
   stores?: Prisma.StoreUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUpdateManyWithoutSellerNestedInput
 }
 
 export type SellerProfileUncheckedUpdateInput = {
@@ -345,6 +369,10 @@ export type SellerProfileUncheckedUpdateInput = {
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stores?: Prisma.StoreUncheckedUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUncheckedUpdateManyWithoutSellerNestedInput
 }
 
 export type SellerProfileCreateManyInput = {
@@ -484,6 +512,62 @@ export type SellerProfileUpdateOneRequiredWithoutStoresNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SellerProfileUpdateToOneWithWhereWithoutStoresInput, Prisma.SellerProfileUpdateWithoutStoresInput>, Prisma.SellerProfileUncheckedUpdateWithoutStoresInput>
 }
 
+export type SellerProfileCreateNestedOneWithoutSubordersInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutSubordersInput, Prisma.SellerProfileUncheckedCreateWithoutSubordersInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutSubordersInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+}
+
+export type SellerProfileUpdateOneRequiredWithoutSubordersNestedInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutSubordersInput, Prisma.SellerProfileUncheckedCreateWithoutSubordersInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutSubordersInput
+  upsert?: Prisma.SellerProfileUpsertWithoutSubordersInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SellerProfileUpdateToOneWithWhereWithoutSubordersInput, Prisma.SellerProfileUpdateWithoutSubordersInput>, Prisma.SellerProfileUncheckedUpdateWithoutSubordersInput>
+}
+
+export type SellerProfileCreateNestedOneWithoutLedger_entriesInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutLedger_entriesInput, Prisma.SellerProfileUncheckedCreateWithoutLedger_entriesInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutLedger_entriesInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+}
+
+export type SellerProfileUpdateOneRequiredWithoutLedger_entriesNestedInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutLedger_entriesInput, Prisma.SellerProfileUncheckedCreateWithoutLedger_entriesInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutLedger_entriesInput
+  upsert?: Prisma.SellerProfileUpsertWithoutLedger_entriesInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SellerProfileUpdateToOneWithWhereWithoutLedger_entriesInput, Prisma.SellerProfileUpdateWithoutLedger_entriesInput>, Prisma.SellerProfileUncheckedUpdateWithoutLedger_entriesInput>
+}
+
+export type SellerProfileCreateNestedOneWithoutPayoutsInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutPayoutsInput, Prisma.SellerProfileUncheckedCreateWithoutPayoutsInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutPayoutsInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+}
+
+export type SellerProfileUpdateOneRequiredWithoutPayoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutPayoutsInput, Prisma.SellerProfileUncheckedCreateWithoutPayoutsInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutPayoutsInput
+  upsert?: Prisma.SellerProfileUpsertWithoutPayoutsInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SellerProfileUpdateToOneWithWhereWithoutPayoutsInput, Prisma.SellerProfileUpdateWithoutPayoutsInput>, Prisma.SellerProfileUncheckedUpdateWithoutPayoutsInput>
+}
+
+export type SellerProfileCreateNestedOneWithoutDisputesInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutDisputesInput, Prisma.SellerProfileUncheckedCreateWithoutDisputesInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutDisputesInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+}
+
+export type SellerProfileUpdateOneRequiredWithoutDisputesNestedInput = {
+  create?: Prisma.XOR<Prisma.SellerProfileCreateWithoutDisputesInput, Prisma.SellerProfileUncheckedCreateWithoutDisputesInput>
+  connectOrCreate?: Prisma.SellerProfileCreateOrConnectWithoutDisputesInput
+  upsert?: Prisma.SellerProfileUpsertWithoutDisputesInput
+  connect?: Prisma.SellerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SellerProfileUpdateToOneWithWhereWithoutDisputesInput, Prisma.SellerProfileUpdateWithoutDisputesInput>, Prisma.SellerProfileUncheckedUpdateWithoutDisputesInput>
+}
+
 export type SellerProfileCreateWithoutUserInput = {
   id?: string
   business_name: string
@@ -495,6 +579,10 @@ export type SellerProfileCreateWithoutUserInput = {
   approved_at?: Date | string | null
   created_at?: Date | string
   stores?: Prisma.StoreCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeCreateNestedManyWithoutSellerInput
 }
 
 export type SellerProfileUncheckedCreateWithoutUserInput = {
@@ -508,6 +596,10 @@ export type SellerProfileUncheckedCreateWithoutUserInput = {
   approved_at?: Date | string | null
   created_at?: Date | string
   stores?: Prisma.StoreUncheckedCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeUncheckedCreateNestedManyWithoutSellerInput
 }
 
 export type SellerProfileCreateOrConnectWithoutUserInput = {
@@ -537,6 +629,10 @@ export type SellerProfileUpdateWithoutUserInput = {
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stores?: Prisma.StoreUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUpdateManyWithoutSellerNestedInput
 }
 
 export type SellerProfileUncheckedUpdateWithoutUserInput = {
@@ -550,6 +646,10 @@ export type SellerProfileUncheckedUpdateWithoutUserInput = {
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stores?: Prisma.StoreUncheckedUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUncheckedUpdateManyWithoutSellerNestedInput
 }
 
 export type SellerProfileCreateWithoutStoresInput = {
@@ -563,6 +663,10 @@ export type SellerProfileCreateWithoutStoresInput = {
   approved_at?: Date | string | null
   created_at?: Date | string
   user: Prisma.UserCreateNestedOneWithoutSeller_profileInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeCreateNestedManyWithoutSellerInput
 }
 
 export type SellerProfileUncheckedCreateWithoutStoresInput = {
@@ -576,6 +680,10 @@ export type SellerProfileUncheckedCreateWithoutStoresInput = {
   rejection_reason?: string | null
   approved_at?: Date | string | null
   created_at?: Date | string
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeUncheckedCreateNestedManyWithoutSellerInput
 }
 
 export type SellerProfileCreateOrConnectWithoutStoresInput = {
@@ -605,6 +713,10 @@ export type SellerProfileUpdateWithoutStoresInput = {
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutSeller_profileNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUpdateManyWithoutSellerNestedInput
 }
 
 export type SellerProfileUncheckedUpdateWithoutStoresInput = {
@@ -618,6 +730,346 @@ export type SellerProfileUncheckedUpdateWithoutStoresInput = {
   rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUncheckedUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileCreateWithoutSubordersInput = {
+  id?: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSeller_profileInput
+  stores?: Prisma.StoreCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileUncheckedCreateWithoutSubordersInput = {
+  id?: string
+  user_id: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeUncheckedCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileCreateOrConnectWithoutSubordersInput = {
+  where: Prisma.SellerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutSubordersInput, Prisma.SellerProfileUncheckedCreateWithoutSubordersInput>
+}
+
+export type SellerProfileUpsertWithoutSubordersInput = {
+  update: Prisma.XOR<Prisma.SellerProfileUpdateWithoutSubordersInput, Prisma.SellerProfileUncheckedUpdateWithoutSubordersInput>
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutSubordersInput, Prisma.SellerProfileUncheckedCreateWithoutSubordersInput>
+  where?: Prisma.SellerProfileWhereInput
+}
+
+export type SellerProfileUpdateToOneWithWhereWithoutSubordersInput = {
+  where?: Prisma.SellerProfileWhereInput
+  data: Prisma.XOR<Prisma.SellerProfileUpdateWithoutSubordersInput, Prisma.SellerProfileUncheckedUpdateWithoutSubordersInput>
+}
+
+export type SellerProfileUpdateWithoutSubordersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSeller_profileNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileUncheckedUpdateWithoutSubordersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUncheckedUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileCreateWithoutLedger_entriesInput = {
+  id?: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSeller_profileInput
+  stores?: Prisma.StoreCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileUncheckedCreateWithoutLedger_entriesInput = {
+  id?: string
+  user_id: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeUncheckedCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileCreateOrConnectWithoutLedger_entriesInput = {
+  where: Prisma.SellerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutLedger_entriesInput, Prisma.SellerProfileUncheckedCreateWithoutLedger_entriesInput>
+}
+
+export type SellerProfileUpsertWithoutLedger_entriesInput = {
+  update: Prisma.XOR<Prisma.SellerProfileUpdateWithoutLedger_entriesInput, Prisma.SellerProfileUncheckedUpdateWithoutLedger_entriesInput>
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutLedger_entriesInput, Prisma.SellerProfileUncheckedCreateWithoutLedger_entriesInput>
+  where?: Prisma.SellerProfileWhereInput
+}
+
+export type SellerProfileUpdateToOneWithWhereWithoutLedger_entriesInput = {
+  where?: Prisma.SellerProfileWhereInput
+  data: Prisma.XOR<Prisma.SellerProfileUpdateWithoutLedger_entriesInput, Prisma.SellerProfileUncheckedUpdateWithoutLedger_entriesInput>
+}
+
+export type SellerProfileUpdateWithoutLedger_entriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSeller_profileNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileUncheckedUpdateWithoutLedger_entriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUncheckedUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileCreateWithoutPayoutsInput = {
+  id?: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSeller_profileInput
+  stores?: Prisma.StoreCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileUncheckedCreateWithoutPayoutsInput = {
+  id?: string
+  user_id: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedCreateNestedManyWithoutSellerInput
+  disputes?: Prisma.DisputeUncheckedCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileCreateOrConnectWithoutPayoutsInput = {
+  where: Prisma.SellerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutPayoutsInput, Prisma.SellerProfileUncheckedCreateWithoutPayoutsInput>
+}
+
+export type SellerProfileUpsertWithoutPayoutsInput = {
+  update: Prisma.XOR<Prisma.SellerProfileUpdateWithoutPayoutsInput, Prisma.SellerProfileUncheckedUpdateWithoutPayoutsInput>
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutPayoutsInput, Prisma.SellerProfileUncheckedCreateWithoutPayoutsInput>
+  where?: Prisma.SellerProfileWhereInput
+}
+
+export type SellerProfileUpdateToOneWithWhereWithoutPayoutsInput = {
+  where?: Prisma.SellerProfileWhereInput
+  data: Prisma.XOR<Prisma.SellerProfileUpdateWithoutPayoutsInput, Prisma.SellerProfileUncheckedUpdateWithoutPayoutsInput>
+}
+
+export type SellerProfileUpdateWithoutPayoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSeller_profileNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileUncheckedUpdateWithoutPayoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedUpdateManyWithoutSellerNestedInput
+  disputes?: Prisma.DisputeUncheckedUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileCreateWithoutDisputesInput = {
+  id?: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSeller_profileInput
+  stores?: Prisma.StoreCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileUncheckedCreateWithoutDisputesInput = {
+  id?: string
+  user_id: string
+  business_name: string
+  business_email: string
+  business_phone?: string | null
+  tax_identifier?: string | null
+  verification_status?: $Enums.SellerVerificationStatus
+  rejection_reason?: string | null
+  approved_at?: Date | string | null
+  created_at?: Date | string
+  stores?: Prisma.StoreUncheckedCreateNestedManyWithoutSellerInput
+  suborders?: Prisma.SubOrderUncheckedCreateNestedManyWithoutSellerInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedCreateNestedManyWithoutSellerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutSellerInput
+}
+
+export type SellerProfileCreateOrConnectWithoutDisputesInput = {
+  where: Prisma.SellerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutDisputesInput, Prisma.SellerProfileUncheckedCreateWithoutDisputesInput>
+}
+
+export type SellerProfileUpsertWithoutDisputesInput = {
+  update: Prisma.XOR<Prisma.SellerProfileUpdateWithoutDisputesInput, Prisma.SellerProfileUncheckedUpdateWithoutDisputesInput>
+  create: Prisma.XOR<Prisma.SellerProfileCreateWithoutDisputesInput, Prisma.SellerProfileUncheckedCreateWithoutDisputesInput>
+  where?: Prisma.SellerProfileWhereInput
+}
+
+export type SellerProfileUpdateToOneWithWhereWithoutDisputesInput = {
+  where?: Prisma.SellerProfileWhereInput
+  data: Prisma.XOR<Prisma.SellerProfileUpdateWithoutDisputesInput, Prisma.SellerProfileUncheckedUpdateWithoutDisputesInput>
+}
+
+export type SellerProfileUpdateWithoutDisputesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSeller_profileNestedInput
+  stores?: Prisma.StoreUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutSellerNestedInput
+}
+
+export type SellerProfileUncheckedUpdateWithoutDisputesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  business_name?: Prisma.StringFieldUpdateOperationsInput | string
+  business_email?: Prisma.StringFieldUpdateOperationsInput | string
+  business_phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tax_identifier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verification_status?: Prisma.EnumSellerVerificationStatusFieldUpdateOperationsInput | $Enums.SellerVerificationStatus
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stores?: Prisma.StoreUncheckedUpdateManyWithoutSellerNestedInput
+  suborders?: Prisma.SubOrderUncheckedUpdateManyWithoutSellerNestedInput
+  ledger_entries?: Prisma.SellerLedgerEntryUncheckedUpdateManyWithoutSellerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutSellerNestedInput
 }
 
 
@@ -627,10 +1079,18 @@ export type SellerProfileUncheckedUpdateWithoutStoresInput = {
 
 export type SellerProfileCountOutputType = {
   stores: number
+  suborders: number
+  ledger_entries: number
+  payouts: number
+  disputes: number
 }
 
 export type SellerProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stores?: boolean | SellerProfileCountOutputTypeCountStoresArgs
+  suborders?: boolean | SellerProfileCountOutputTypeCountSubordersArgs
+  ledger_entries?: boolean | SellerProfileCountOutputTypeCountLedger_entriesArgs
+  payouts?: boolean | SellerProfileCountOutputTypeCountPayoutsArgs
+  disputes?: boolean | SellerProfileCountOutputTypeCountDisputesArgs
 }
 
 /**
@@ -650,6 +1110,34 @@ export type SellerProfileCountOutputTypeCountStoresArgs<ExtArgs extends runtime.
   where?: Prisma.StoreWhereInput
 }
 
+/**
+ * SellerProfileCountOutputType without action
+ */
+export type SellerProfileCountOutputTypeCountSubordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubOrderWhereInput
+}
+
+/**
+ * SellerProfileCountOutputType without action
+ */
+export type SellerProfileCountOutputTypeCountLedger_entriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SellerLedgerEntryWhereInput
+}
+
+/**
+ * SellerProfileCountOutputType without action
+ */
+export type SellerProfileCountOutputTypeCountPayoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutWhereInput
+}
+
+/**
+ * SellerProfileCountOutputType without action
+ */
+export type SellerProfileCountOutputTypeCountDisputesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DisputeWhereInput
+}
+
 
 export type SellerProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -664,6 +1152,10 @@ export type SellerProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   created_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   stores?: boolean | Prisma.SellerProfile$storesArgs<ExtArgs>
+  suborders?: boolean | Prisma.SellerProfile$subordersArgs<ExtArgs>
+  ledger_entries?: boolean | Prisma.SellerProfile$ledger_entriesArgs<ExtArgs>
+  payouts?: boolean | Prisma.SellerProfile$payoutsArgs<ExtArgs>
+  disputes?: boolean | Prisma.SellerProfile$disputesArgs<ExtArgs>
   _count?: boolean | Prisma.SellerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sellerProfile"]>
 
@@ -712,6 +1204,10 @@ export type SellerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type SellerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   stores?: boolean | Prisma.SellerProfile$storesArgs<ExtArgs>
+  suborders?: boolean | Prisma.SellerProfile$subordersArgs<ExtArgs>
+  ledger_entries?: boolean | Prisma.SellerProfile$ledger_entriesArgs<ExtArgs>
+  payouts?: boolean | Prisma.SellerProfile$payoutsArgs<ExtArgs>
+  disputes?: boolean | Prisma.SellerProfile$disputesArgs<ExtArgs>
   _count?: boolean | Prisma.SellerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SellerProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -726,6 +1222,10 @@ export type $SellerProfilePayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     stores: Prisma.$StorePayload<ExtArgs>[]
+    suborders: Prisma.$SubOrderPayload<ExtArgs>[]
+    ledger_entries: Prisma.$SellerLedgerEntryPayload<ExtArgs>[]
+    payouts: Prisma.$PayoutPayload<ExtArgs>[]
+    disputes: Prisma.$DisputePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1134,6 +1634,10 @@ export interface Prisma__SellerProfileClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   stores<T extends Prisma.SellerProfile$storesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SellerProfile$storesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  suborders<T extends Prisma.SellerProfile$subordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SellerProfile$subordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledger_entries<T extends Prisma.SellerProfile$ledger_entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SellerProfile$ledger_entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SellerLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payouts<T extends Prisma.SellerProfile$payoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SellerProfile$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  disputes<T extends Prisma.SellerProfile$disputesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SellerProfile$disputesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DisputePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1595,6 +2099,102 @@ export type SellerProfile$storesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.StoreScalarFieldEnum | Prisma.StoreScalarFieldEnum[]
+}
+
+/**
+ * SellerProfile.suborders
+ */
+export type SellerProfile$subordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SubOrder
+   */
+  select?: Prisma.SubOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SubOrder
+   */
+  omit?: Prisma.SubOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubOrderInclude<ExtArgs> | null
+  where?: Prisma.SubOrderWhereInput
+  orderBy?: Prisma.SubOrderOrderByWithRelationInput | Prisma.SubOrderOrderByWithRelationInput[]
+  cursor?: Prisma.SubOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubOrderScalarFieldEnum | Prisma.SubOrderScalarFieldEnum[]
+}
+
+/**
+ * SellerProfile.ledger_entries
+ */
+export type SellerProfile$ledger_entriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SellerLedgerEntry
+   */
+  select?: Prisma.SellerLedgerEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SellerLedgerEntry
+   */
+  omit?: Prisma.SellerLedgerEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SellerLedgerEntryInclude<ExtArgs> | null
+  where?: Prisma.SellerLedgerEntryWhereInput
+  orderBy?: Prisma.SellerLedgerEntryOrderByWithRelationInput | Prisma.SellerLedgerEntryOrderByWithRelationInput[]
+  cursor?: Prisma.SellerLedgerEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SellerLedgerEntryScalarFieldEnum | Prisma.SellerLedgerEntryScalarFieldEnum[]
+}
+
+/**
+ * SellerProfile.payouts
+ */
+export type SellerProfile$payoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payout
+   */
+  select?: Prisma.PayoutSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payout
+   */
+  omit?: Prisma.PayoutOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutInclude<ExtArgs> | null
+  where?: Prisma.PayoutWhereInput
+  orderBy?: Prisma.PayoutOrderByWithRelationInput | Prisma.PayoutOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutScalarFieldEnum | Prisma.PayoutScalarFieldEnum[]
+}
+
+/**
+ * SellerProfile.disputes
+ */
+export type SellerProfile$disputesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Dispute
+   */
+  select?: Prisma.DisputeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Dispute
+   */
+  omit?: Prisma.DisputeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DisputeInclude<ExtArgs> | null
+  where?: Prisma.DisputeWhereInput
+  orderBy?: Prisma.DisputeOrderByWithRelationInput | Prisma.DisputeOrderByWithRelationInput[]
+  cursor?: Prisma.DisputeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DisputeScalarFieldEnum | Prisma.DisputeScalarFieldEnum[]
 }
 
 /**

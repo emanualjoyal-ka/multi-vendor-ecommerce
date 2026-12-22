@@ -13,6 +13,7 @@ const startServer = async () => {
     });
   } catch (error) {
     console.error('Failed to start server:', error);
+    await prisma.$disconnect();
     process.exit(1);
   }
 };

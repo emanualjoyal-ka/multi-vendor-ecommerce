@@ -223,6 +223,8 @@ export type ProductVariantWhereInput = {
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   inventory?: Prisma.InventoryListRelationFilter
   reservations?: Prisma.InventoryReservationListRelationFilter
+  cart_items?: Prisma.CartItemListRelationFilter
+  order_items?: Prisma.OrderItemListRelationFilter
 }
 
 export type ProductVariantOrderByWithRelationInput = {
@@ -235,6 +237,8 @@ export type ProductVariantOrderByWithRelationInput = {
   product?: Prisma.ProductOrderByWithRelationInput
   inventory?: Prisma.InventoryOrderByRelationAggregateInput
   reservations?: Prisma.InventoryReservationOrderByRelationAggregateInput
+  cart_items?: Prisma.CartItemOrderByRelationAggregateInput
+  order_items?: Prisma.OrderItemOrderByRelationAggregateInput
 }
 
 export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
@@ -251,6 +255,8 @@ export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   inventory?: Prisma.InventoryListRelationFilter
   reservations?: Prisma.InventoryReservationListRelationFilter
+  cart_items?: Prisma.CartItemListRelationFilter
+  order_items?: Prisma.OrderItemListRelationFilter
 }, "id" | "product_id_sku">
 
 export type ProductVariantOrderByWithAggregationInput = {
@@ -288,6 +294,8 @@ export type ProductVariantCreateInput = {
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutVariantInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateInput = {
@@ -299,6 +307,8 @@ export type ProductVariantUncheckedCreateInput = {
   status?: $Enums.VariantStatus
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutVariantInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUpdateInput = {
@@ -310,6 +320,8 @@ export type ProductVariantUpdateInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutVariantNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateInput = {
@@ -321,6 +333,8 @@ export type ProductVariantUncheckedUpdateInput = {
   status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutVariantNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantCreateManyInput = {
@@ -480,6 +494,38 @@ export type ProductVariantUpdateOneWithoutReservationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductVariantUpdateToOneWithWhereWithoutReservationsInput, Prisma.ProductVariantUpdateWithoutReservationsInput>, Prisma.ProductVariantUncheckedUpdateWithoutReservationsInput>
 }
 
+export type ProductVariantCreateNestedOneWithoutCart_itemsInput = {
+  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutCart_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutCart_itemsInput>
+  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutCart_itemsInput
+  connect?: Prisma.ProductVariantWhereUniqueInput
+}
+
+export type ProductVariantUpdateOneWithoutCart_itemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutCart_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutCart_itemsInput>
+  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutCart_itemsInput
+  upsert?: Prisma.ProductVariantUpsertWithoutCart_itemsInput
+  disconnect?: Prisma.ProductVariantWhereInput | boolean
+  delete?: Prisma.ProductVariantWhereInput | boolean
+  connect?: Prisma.ProductVariantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductVariantUpdateToOneWithWhereWithoutCart_itemsInput, Prisma.ProductVariantUpdateWithoutCart_itemsInput>, Prisma.ProductVariantUncheckedUpdateWithoutCart_itemsInput>
+}
+
+export type ProductVariantCreateNestedOneWithoutOrder_itemsInput = {
+  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutOrder_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutOrder_itemsInput>
+  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutOrder_itemsInput
+  connect?: Prisma.ProductVariantWhereUniqueInput
+}
+
+export type ProductVariantUpdateOneWithoutOrder_itemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductVariantCreateWithoutOrder_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutOrder_itemsInput>
+  connectOrCreate?: Prisma.ProductVariantCreateOrConnectWithoutOrder_itemsInput
+  upsert?: Prisma.ProductVariantUpsertWithoutOrder_itemsInput
+  disconnect?: Prisma.ProductVariantWhereInput | boolean
+  delete?: Prisma.ProductVariantWhereInput | boolean
+  connect?: Prisma.ProductVariantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductVariantUpdateToOneWithWhereWithoutOrder_itemsInput, Prisma.ProductVariantUpdateWithoutOrder_itemsInput>, Prisma.ProductVariantUncheckedUpdateWithoutOrder_itemsInput>
+}
+
 export type ProductVariantCreateWithoutProductInput = {
   id?: string
   sku: string
@@ -488,6 +534,8 @@ export type ProductVariantCreateWithoutProductInput = {
   status?: $Enums.VariantStatus
   inventory?: Prisma.InventoryCreateNestedManyWithoutVariantInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateWithoutProductInput = {
@@ -498,6 +546,8 @@ export type ProductVariantUncheckedCreateWithoutProductInput = {
   status?: $Enums.VariantStatus
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutVariantInput
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantCreateOrConnectWithoutProductInput = {
@@ -546,6 +596,8 @@ export type ProductVariantCreateWithoutInventoryInput = {
   status?: $Enums.VariantStatus
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
   reservations?: Prisma.InventoryReservationCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateWithoutInventoryInput = {
@@ -556,6 +608,8 @@ export type ProductVariantUncheckedCreateWithoutInventoryInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.VariantStatus
   reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantCreateOrConnectWithoutInventoryInput = {
@@ -582,6 +636,8 @@ export type ProductVariantUpdateWithoutInventoryInput = {
   status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateWithoutInventoryInput = {
@@ -592,6 +648,8 @@ export type ProductVariantUncheckedUpdateWithoutInventoryInput = {
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantCreateWithoutReservationsInput = {
@@ -602,6 +660,8 @@ export type ProductVariantCreateWithoutReservationsInput = {
   status?: $Enums.VariantStatus
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
   inventory?: Prisma.InventoryCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantUncheckedCreateWithoutReservationsInput = {
@@ -612,6 +672,8 @@ export type ProductVariantUncheckedCreateWithoutReservationsInput = {
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.VariantStatus
   inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutVariantInput
 }
 
 export type ProductVariantCreateOrConnectWithoutReservationsInput = {
@@ -638,6 +700,8 @@ export type ProductVariantUpdateWithoutReservationsInput = {
   status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
   inventory?: Prisma.InventoryUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateWithoutReservationsInput = {
@@ -648,6 +712,136 @@ export type ProductVariantUncheckedUpdateWithoutReservationsInput = {
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutVariantNestedInput
+}
+
+export type ProductVariantCreateWithoutCart_itemsInput = {
+  id?: string
+  sku: string
+  attributes: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.VariantStatus
+  product: Prisma.ProductCreateNestedOneWithoutVariantsInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutVariantInput
+  reservations?: Prisma.InventoryReservationCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemCreateNestedManyWithoutVariantInput
+}
+
+export type ProductVariantUncheckedCreateWithoutCart_itemsInput = {
+  id?: string
+  product_id: string
+  sku: string
+  attributes: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.VariantStatus
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutVariantInput
+  reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutVariantInput
+  order_items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutVariantInput
+}
+
+export type ProductVariantCreateOrConnectWithoutCart_itemsInput = {
+  where: Prisma.ProductVariantWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutCart_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutCart_itemsInput>
+}
+
+export type ProductVariantUpsertWithoutCart_itemsInput = {
+  update: Prisma.XOR<Prisma.ProductVariantUpdateWithoutCart_itemsInput, Prisma.ProductVariantUncheckedUpdateWithoutCart_itemsInput>
+  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutCart_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutCart_itemsInput>
+  where?: Prisma.ProductVariantWhereInput
+}
+
+export type ProductVariantUpdateToOneWithWhereWithoutCart_itemsInput = {
+  where?: Prisma.ProductVariantWhereInput
+  data: Prisma.XOR<Prisma.ProductVariantUpdateWithoutCart_itemsInput, Prisma.ProductVariantUncheckedUpdateWithoutCart_itemsInput>
+}
+
+export type ProductVariantUpdateWithoutCart_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  attributes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
+  product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutVariantNestedInput
+  reservations?: Prisma.InventoryReservationUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutVariantNestedInput
+}
+
+export type ProductVariantUncheckedUpdateWithoutCart_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  product_id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  attributes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutVariantNestedInput
+  reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutVariantNestedInput
+}
+
+export type ProductVariantCreateWithoutOrder_itemsInput = {
+  id?: string
+  sku: string
+  attributes: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.VariantStatus
+  product: Prisma.ProductCreateNestedOneWithoutVariantsInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutVariantInput
+  reservations?: Prisma.InventoryReservationCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemCreateNestedManyWithoutVariantInput
+}
+
+export type ProductVariantUncheckedCreateWithoutOrder_itemsInput = {
+  id?: string
+  product_id: string
+  sku: string
+  attributes: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.VariantStatus
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutVariantInput
+  reservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutVariantInput
+  cart_items?: Prisma.CartItemUncheckedCreateNestedManyWithoutVariantInput
+}
+
+export type ProductVariantCreateOrConnectWithoutOrder_itemsInput = {
+  where: Prisma.ProductVariantWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutOrder_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutOrder_itemsInput>
+}
+
+export type ProductVariantUpsertWithoutOrder_itemsInput = {
+  update: Prisma.XOR<Prisma.ProductVariantUpdateWithoutOrder_itemsInput, Prisma.ProductVariantUncheckedUpdateWithoutOrder_itemsInput>
+  create: Prisma.XOR<Prisma.ProductVariantCreateWithoutOrder_itemsInput, Prisma.ProductVariantUncheckedCreateWithoutOrder_itemsInput>
+  where?: Prisma.ProductVariantWhereInput
+}
+
+export type ProductVariantUpdateToOneWithWhereWithoutOrder_itemsInput = {
+  where?: Prisma.ProductVariantWhereInput
+  data: Prisma.XOR<Prisma.ProductVariantUpdateWithoutOrder_itemsInput, Prisma.ProductVariantUncheckedUpdateWithoutOrder_itemsInput>
+}
+
+export type ProductVariantUpdateWithoutOrder_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  attributes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
+  product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutVariantNestedInput
+  reservations?: Prisma.InventoryReservationUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutVariantNestedInput
+}
+
+export type ProductVariantUncheckedUpdateWithoutOrder_itemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  product_id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  attributes?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutVariantNestedInput
+  reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantCreateManyProductInput = {
@@ -666,6 +860,8 @@ export type ProductVariantUpdateWithoutProductInput = {
   status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
   inventory?: Prisma.InventoryUpdateManyWithoutVariantNestedInput
   reservations?: Prisma.InventoryReservationUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateWithoutProductInput = {
@@ -676,6 +872,8 @@ export type ProductVariantUncheckedUpdateWithoutProductInput = {
   status?: Prisma.EnumVariantStatusFieldUpdateOperationsInput | $Enums.VariantStatus
   inventory?: Prisma.InventoryUncheckedUpdateManyWithoutVariantNestedInput
   reservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutVariantNestedInput
+  cart_items?: Prisma.CartItemUncheckedUpdateManyWithoutVariantNestedInput
+  order_items?: Prisma.OrderItemUncheckedUpdateManyWithoutVariantNestedInput
 }
 
 export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
@@ -694,11 +892,15 @@ export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
 export type ProductVariantCountOutputType = {
   inventory: number
   reservations: number
+  cart_items: number
+  order_items: number
 }
 
 export type ProductVariantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inventory?: boolean | ProductVariantCountOutputTypeCountInventoryArgs
   reservations?: boolean | ProductVariantCountOutputTypeCountReservationsArgs
+  cart_items?: boolean | ProductVariantCountOutputTypeCountCart_itemsArgs
+  order_items?: boolean | ProductVariantCountOutputTypeCountOrder_itemsArgs
 }
 
 /**
@@ -725,6 +927,20 @@ export type ProductVariantCountOutputTypeCountReservationsArgs<ExtArgs extends r
   where?: Prisma.InventoryReservationWhereInput
 }
 
+/**
+ * ProductVariantCountOutputType without action
+ */
+export type ProductVariantCountOutputTypeCountCart_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CartItemWhereInput
+}
+
+/**
+ * ProductVariantCountOutputType without action
+ */
+export type ProductVariantCountOutputTypeCountOrder_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderItemWhereInput
+}
+
 
 export type ProductVariantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -736,6 +952,8 @@ export type ProductVariantSelect<ExtArgs extends runtime.Types.Extensions.Intern
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   inventory?: boolean | Prisma.ProductVariant$inventoryArgs<ExtArgs>
   reservations?: boolean | Prisma.ProductVariant$reservationsArgs<ExtArgs>
+  cart_items?: boolean | Prisma.ProductVariant$cart_itemsArgs<ExtArgs>
+  order_items?: boolean | Prisma.ProductVariant$order_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productVariant"]>
 
@@ -773,6 +991,8 @@ export type ProductVariantInclude<ExtArgs extends runtime.Types.Extensions.Inter
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   inventory?: boolean | Prisma.ProductVariant$inventoryArgs<ExtArgs>
   reservations?: boolean | Prisma.ProductVariant$reservationsArgs<ExtArgs>
+  cart_items?: boolean | Prisma.ProductVariant$cart_itemsArgs<ExtArgs>
+  order_items?: boolean | Prisma.ProductVariant$order_itemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductVariantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductVariantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -788,6 +1008,8 @@ export type $ProductVariantPayload<ExtArgs extends runtime.Types.Extensions.Inte
     product: Prisma.$ProductPayload<ExtArgs>
     inventory: Prisma.$InventoryPayload<ExtArgs>[]
     reservations: Prisma.$InventoryReservationPayload<ExtArgs>[]
+    cart_items: Prisma.$CartItemPayload<ExtArgs>[]
+    order_items: Prisma.$OrderItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1193,6 +1415,8 @@ export interface Prisma__ProductVariantClient<T, Null = never, ExtArgs extends r
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   inventory<T extends Prisma.ProductVariant$inventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$inventoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reservations<T extends Prisma.ProductVariant$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cart_items<T extends Prisma.ProductVariant$cart_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$cart_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CartItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  order_items<T extends Prisma.ProductVariant$order_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariant$order_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1674,6 +1898,54 @@ export type ProductVariant$reservationsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.InventoryReservationScalarFieldEnum | Prisma.InventoryReservationScalarFieldEnum[]
+}
+
+/**
+ * ProductVariant.cart_items
+ */
+export type ProductVariant$cart_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CartItem
+   */
+  select?: Prisma.CartItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CartItem
+   */
+  omit?: Prisma.CartItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CartItemInclude<ExtArgs> | null
+  where?: Prisma.CartItemWhereInput
+  orderBy?: Prisma.CartItemOrderByWithRelationInput | Prisma.CartItemOrderByWithRelationInput[]
+  cursor?: Prisma.CartItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CartItemScalarFieldEnum | Prisma.CartItemScalarFieldEnum[]
+}
+
+/**
+ * ProductVariant.order_items
+ */
+export type ProductVariant$order_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrderItem
+   */
+  select?: Prisma.OrderItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrderItem
+   */
+  omit?: Prisma.OrderItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderItemInclude<ExtArgs> | null
+  where?: Prisma.OrderItemWhereInput
+  orderBy?: Prisma.OrderItemOrderByWithRelationInput | Prisma.OrderItemOrderByWithRelationInput[]
+  cursor?: Prisma.OrderItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
 }
 
 /**
