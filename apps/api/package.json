@@ -5,7 +5,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch src/server.ts",
-    "start": "tsx src/server.ts"
+    "build": "tsc",
+    "start": "node dist/server.js"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,7 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20.19.43",
     "nodemon": "^3.1.14",
     "tsx": "^4.23.16",
@@ -21,8 +23,17 @@
   },
   "dependencies": {
     "@ecommerce/database": "^1.0.0",
+    "@repo/queues": "^1.0.0",
+    "@repo/shared": "^1.0.0",
+    "@repo/validation": "^1.0.0",
+    "argon2": "^0.45.3",
+    "bullmq": "^6.9.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.10",
+    "uuid": "^14.0.3",
+    "zod": "^4.6.7"
   }
 }

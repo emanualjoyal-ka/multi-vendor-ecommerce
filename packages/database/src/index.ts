@@ -1,20 +1,18 @@
-import dotenv from "dotenv";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '../generated/prisma/client.js';
+import { env } from '../../../apps/api/src/config/env.js';
 
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../generated/prisma/client";
-
-const envPath = fileURLToPath(
-  new URL("../.env", import.meta.url)
-);
-
-dotenv.config({ path: envPath });
+console.log({
+    databaseUrlExists: Boolean(process.env.DATABASE_URL),
+    databaseUrlType: typeof process.env.DATABASE_URL,
+    from_env:process.env.DATABASE_URL
+});
 
 const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL
+  connectionString: env.DATABASE_URL,
 });
 
 export const prisma = new PrismaClient({
-  adapter
+  adapter,
 });
+
