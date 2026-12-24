@@ -4,6 +4,7 @@ export interface RegisterResponse{
     name:string;
     email:string;
     roles:string[];
+    verification_token:string;
 }
 
 export interface LoginResponse{
@@ -29,4 +30,15 @@ export interface NewAccessTokenResponse{
     email:string;
     newAccessToken:string;
     newRefreshToken:string;
+}
+
+
+export interface ResendVerificationTokenResponse{
+    message:string;
+    verification_token?:string;
+}
+
+export interface SendForgotPasswordResponse{
+    message:string;
+    reset_token?:string
 }

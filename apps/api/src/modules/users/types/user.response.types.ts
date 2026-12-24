@@ -17,3 +17,8 @@ export type GetAllSessionResponse= {
   data:Sessions[];
   pagination:Pagination;
 }
+
+export interface SendChangeEmailTokenResponse{
+    message:string;
+    verificationToken?:string
+}

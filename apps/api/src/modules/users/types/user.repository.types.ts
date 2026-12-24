@@ -1,3 +1,4 @@
+import { UpdateAddressRequest, UpdateProfileRequest } from "./user.request.types.js";
 
 export interface GetAllSessionData{
     userId:string;
@@ -14,3 +15,7 @@ export interface ChangePasswordData{
     hashedPassword:string;
     is_revoked:boolean
 }
+
+export interface UpdateProfileData extends UpdateProfileRequest {}
+
+export interface UpdateAddressData extends UpdateAddressRequest {}

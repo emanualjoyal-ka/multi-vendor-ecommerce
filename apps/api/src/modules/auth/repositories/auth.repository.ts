@@ -1,11 +1,15 @@
 import { prisma } from "@ecommerce/database"
 import { Role } from "@repo/shared"
-import { CreateSession, RegisterCustomerWithVerification, RevokeAllSessionsData, RevokeOneSession, RevokeSessionData, SessionData, UpdateSession, UserData } from "../types/auth.repository.types.js"
+import { ChangePasswordData, CreateAccountTokenData, CreateSession, RegisterCustomerWithVerification, RevokeAllSessionsData, RevokeOneSession, RevokeSessionData, SessionData, UpdateSession, UserData, VerifyAccountCallback } from "../types/auth.repository.types.js"
 import { AccountTokenPurpose } from "../../../../../../packages/database/generated/prisma/enums.js"
+import { AccountToken } from "../../../../../../packages/database/generated/prisma/client.js"
+import ApiError from "../../../common/errors/app.error.js"
+import { HTTP_STATUS } from "../../../common/constants/http.constants.js"
 
 const userTable=prisma.user
 const roleTable=prisma.role
 const sessionTable=prisma.userSession
+const accountTable=prisma.accountToken
 
 export const findByEmail=(email:string)=>{
     return userTable.findUnique({
@@ -241,5 +245,127 @@ export const revokeAllSessions=(data:RevokeAllSessionsData)=>{
         revoked_at:new Date()
       }
     })
+  })
+}
+
+export const findAccountToken=async(tokenHash:string)=>{
+  return accountTable.findFirst({
+    where:{
+      token_hash:tokenHash,
+      purpose:{
+        in:["EMAIL_VERIFICATION","EMAIL_CHANGE"]
+      },
+      used_at:null,
+      expires_at:{
+        gt:new Date()
+      }
+    }
+  })
+}
+
+
+export const findPasswordResetAccountToken=async(token_hash:string,purpose:AccountTokenPurpose)=>{
+  return accountTable.findFirst({
+    where:{
+      token_hash,
+      purpose,
+      used_at:null,
+      expires_at:{
+        gt:new Date()
+      }
+    }
+  })
+}
+
+export const verifyAccountRepository = async (accountToken: AccountToken,callback: VerifyAccountCallback): Promise<void> => {
+  return prisma.$transaction(async (tx) => {
+    const consumedToken = await tx.accountToken.updateMany({
+      where: {
+        id: accountToken.id,
+        used_at: null,
+        expires_at: {
+          gt: new Date()
+        },
+        purpose: accountToken.purpose
+      },
+      data: {
+        used_at: new Date()
+      }
+    });
+    const verifiedUser = await tx.user.findUnique({
+      where: {
+        id: accountToken.user_id
+      }
+    });
+    await callback(tx, {
+      consumedToken,
+      verifiedUser
+    });
+  });
+};
+
+
+export const createAccountToken=async(data:CreateAccountTokenData)=>{
+  return prisma.$transaction(async(tx)=>{
+    await tx.accountToken.updateMany({
+      where:{
+        user_id:data.userId,
+        purpose:data.purpose,
+        used_at:null
+      },
+      data:{
+        used_at:new Date()
+      }
+    })
+    await tx.accountToken.create({
+      data:{
+        user_id:data.userId,
+        token_hash:data.tokenHash,
+        purpose:data.purpose,
+        expires_at:data.expires_at
+      }
+    })
+  })
+}
+
+
+export const changePassword=(data:ChangePasswordData)=>{
+  return prisma.$transaction(async(tx)=>{
+    const consumedToken=await tx.accountToken.update({
+      where:{
+        id:data.id,
+        purpose:data.purpose,
+        used_at:null,
+        expires_at:{
+          gt:new Date()
+        }
+      },
+      data:{
+        used_at:new Date()
+      }
+  })
+  if (!consumedToken) throw new ApiError("Invalid or expired reset link",HTTP_STATUS.BAD_REQUEST);
+  const updatedUser=await tx.user.update({
+    where:{
+      id:consumedToken.user_id
+    },
+    data:{
+      password_hash:data.hashedPassword,
+      password_changed_at:new Date(),
+      token_version:{
+        increment:1
+      }
+    }
+  })
+  if (!updatedUser) throw new ApiError("Account not found",HTTP_STATUS.NOT_FOUND);
+  await tx.userSession.updateMany({
+    where:{
+      user_id:consumedToken.user_id,
+      is_revoked:false
+    },
+    data:{
+      is_revoked:true
+    }
+  })
   })
 }

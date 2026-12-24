@@ -25,3 +25,65 @@ export const changePassword=async (req:Request,res:Response)=>{
         message:"Password Changed,please login again"
     })
 }
+
+
+export const updateProfile=async(req:Request,res:Response)=>{
+    const id=req.user!.user_id;
+    await userServices.updateProfile(req.body,id)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Profile has updated"
+    })
+}
+
+
+export const updateAddress = async (req: Request,res: Response) => {
+    const userId = req.user!.user_id;
+    const addressId = req.params.addressId;
+    const data = {...req.body,addressId};
+    await userServices.updateAddress(data, userId);
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Address updated successfully"
+    })
+};
+
+
+export const sendChangeEmailToken=async(req:Request,res:Response)=>{
+    const id=req.user!.user_id;
+    const response=await userServices.sendChangeEmailToken(id,req.body.email)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        data:response
+    })
+}
+
+
+export const deleteUserAccount=async(req:Request,res:Response)=>{
+    const id=req.user!.user_id;
+    await userServices.deleteUserAccount(id)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Your account has been deleted"
+    })
+}
+
+
+export const deactivateUserAccount=async(req:Request,res:Response)=>{
+    const id=req.user!.user_id;
+    await userServices.deactivateUserAccount(id)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Account deactivated successfully"
+    })
+}
+
+
+export const activateUserAccount=async(req:Request,res:Response)=>{
+    const id=req.user!.user_id;
+    await userServices.activateUserAccount(id)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Account activated successfully"
+    })
+}

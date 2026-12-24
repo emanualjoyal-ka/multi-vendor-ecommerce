@@ -1,3 +1,4 @@
+import { AccountTokenPurpose, Prisma, User } from "../../../../../../packages/database/generated/prisma/client.js";
 
 export interface RegisterCustomerData{
     name:string;
@@ -56,4 +57,29 @@ export interface UpdateSession{
 export interface RevokeAllSessionsData{
     user_id:string;
     token_version:number;
+}
+
+
+export type VerifyAccountCallback = (
+  tx: Prisma.TransactionClient,
+  data: {
+    consumedToken: {
+      count: number;
+    };
+    verifiedUser: User | null;
+  }
+) => Promise<void>;
+
+
+export interface CreateAccountTokenData{
+    userId:string;
+    tokenHash:string;
+    purpose:AccountTokenPurpose,
+    expires_at:Date
+}
+
+export interface ChangePasswordData{
+    id:string;
+    purpose:AccountTokenPurpose,
+    hashedPassword:string
 }

@@ -8,4 +8,35 @@ export const changePasswordSchema = z.object({
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],
-  }).strict();
+}).strict();
+
+
+export const updateProfileSchema = z.object({
+    name: z.string().trim().min(2, "Name must be at least 2 characters").max(255, "Name cannot exceed 255 characters").optional(),
+    phone: z.string().trim().min(10, "Phone number must be at least 10 characters").max(10, "Phone number cannot exceed 10 characters").optional()
+}).strict().refine(
+    (data) => Object.keys(data).length > 0,{
+        message: "At least one field is required to update profile"
+    }
+);
+
+
+export const updateAddressSchema = z.object({
+    full_name: z.string().trim().min(2).max(150).optional(),
+    phone: z.string().trim().min(10).max(20).optional(),
+    line1: z.string().trim().min(1).max(255).optional(),
+    line2: z.string().trim().max(255).nullable().optional(),
+    city: z.string().trim().min(1).max(100).optional(),
+    state: z.string().trim().min(1).max(100).optional(),
+    postal_code: z.string().trim().min(1).max(20).optional(),
+    country: z.string().trim().min(1).max(100).optional()
+}).strict().refine(
+    (data) => Object.keys(data).length > 0,{
+        message: "At least one field is required to update address"
+    }
+);
+
+
+export const changeEmailSchema=z.object({
+    email:z.email("Invalid email address")
+}).strict()

@@ -1,7 +1,11 @@
 import { prisma } from "@ecommerce/database";
-import { ChangePasswordData, GetAllSessionData } from "../types/user.repository.types.js";
+import { ChangePasswordData, GetAllSessionData, UpdateAddressData, UpdateProfileData } from "../types/user.repository.types.js";
+import ApiError from "../../../common/errors/app.error.js";
+import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
+import { AccountTokenPurpose } from "../../../../../../packages/database/generated/prisma/enums.js";
 
 const sessionTable=prisma.userSession
+const userTable=prisma.user
 
 export const getAllSessions=async(data:GetAllSessionData)=>{
     const [sessions,totalItems]=await Promise.all([
@@ -33,9 +37,9 @@ export const getAllSessions=async(data:GetAllSessionData)=>{
 }
 
 
-export const changePasswordAndRevokeSession=(data:ChangePasswordData)=>{
+export const changePasswordAndRevokeSession=(data:ChangePasswordData):Promise<void>=>{
     return prisma.$transaction(async(tx)=>{
-        await tx.user.update({
+        const updatedUser=await tx.user.updateMany({
             where:{
                 id:data.userId,
                 password_hash:data.password,
@@ -49,6 +53,7 @@ export const changePasswordAndRevokeSession=(data:ChangePasswordData)=>{
                 }
             }
         })
+        if(updatedUser.count==0) throw new ApiError("Password was changed by another request. Please try again.",HTTP_STATUS.CONFLICT)
         await tx.userSession.updateMany({
             where:{
                 user_id:data.userId,
@@ -59,5 +64,129 @@ export const changePasswordAndRevokeSession=(data:ChangePasswordData)=>{
                 revoked_at:new Date()
             }
         })
+    })
+}
+
+
+export const updateProfile = (userId: string,data: UpdateProfileData) => {
+    return prisma.user.update({
+        where: {
+            id: userId
+        },
+        data
+    });
+};
+
+export const updateAddress = (userId: string,data: UpdateAddressData) => {
+    const { addressId, ...addressData } = data;
+    return prisma.address.updateMany({
+        where: {
+            id: addressId,
+            user_id: userId
+        },
+        data: addressData
+    });
+};
+
+
+export const createEmailChangeToken = async (userId: string,newEmail: string,tokenHash: string) => {
+    return prisma.$transaction(async (tx) => {
+        await tx.user.update({
+            where: {
+                id: userId
+            },
+            data: {
+                pending_email: newEmail
+            }
+        });
+        await tx.accountToken.deleteMany({
+            where: {
+                user_id: userId,
+                purpose: AccountTokenPurpose.EMAIL_CHANGE
+            }
+        });
+        return tx.accountToken.create({
+            data: {
+                user_id: userId,
+                token_hash: tokenHash,
+                purpose: AccountTokenPurpose.EMAIL_CHANGE,
+                expires_at: new Date(Date.now() + 30 * 60 * 1000)
+            }
+        });
+    });
+};
+
+
+export const deleteUserAccount=async(userId:string)=>{
+    return prisma.$transaction(async(tx)=>{
+        await tx.user.update({
+            where:{
+                id:userId
+            },
+            data:{
+                is_deleted:true,
+                deleted_at:new Date(),
+                token_version:{
+                    increment:1
+                }
+            }
+        })
+        await tx.userSession.updateMany({
+            where:{
+                user_id:userId,
+                is_revoked:false
+            },
+            data:{
+                is_revoked:true,
+                revoked_at:new Date()
+            }
+        })
+        await tx.accountToken.updateMany({
+            where:{
+                user_id:userId,
+                used_at:null
+            },
+            data:{
+                used_at:new Date()
+            }
+        })
+    })
+}
+
+
+export const deactivateUserAccount=(userId:string)=>{
+    return prisma.$transaction(async(tx)=>{
+        await tx.user.update({
+            where:{
+                id:userId
+            },
+            data:{
+                is_active:false,
+                token_version:{
+                    increment:1
+                }
+            }
+        })
+        await tx.userSession.updateMany({
+            where:{
+                user_id:userId,
+                is_revoked:false
+            },
+            data:{
+                is_revoked:true
+            }
+        })
+    })
+}
+
+
+export const activateUserAccount=(userId:string)=>{
+    return userTable.update({
+        where:{
+            id:userId
+        },
+        data:{
+            is_active:true
+        }
     })
 }
