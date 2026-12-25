@@ -69,10 +69,48 @@ export const logoutAllSessions=async(req:Request,res:Response)=>{
 export const logoutSession=async (req:Request,res:Response)=>{
     const {sessionId}=req.params;
     const userId=req.user?.user_id;
-    const token=req.cookies?.refreshToken;
-    await authServices.logoutSession(userId,sessionId,token)
+    await authServices.logoutSession(userId,sessionId)
     return sendResponse(res,{
         statusCode:HTTP_STATUS.OK,
         message:"Logged out from device successfully"
     })
 }
+
+export const verifyEmail = async (req: Request,res: Response) => {
+    const { token } = req.query;
+    await authServices.verifyEmail(token as string);
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message: "Email verified successfully"
+    })
+};
+
+
+export const resendVerificationToken = async (req: Request,res: Response) => {
+    const { email } = req.body;
+    const result = await authServices.resendVerificationToken(email);
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        data:result
+    })
+};
+
+
+export const sendResetPasswordToken = async (req: Request,res: Response) => {
+    const { email } = req.body;
+    const result = await authServices.sendResetPasswordToken(email);
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        data:result
+    })
+};
+
+
+export const resetPassword = async (req: Request,res: Response,) => {
+    const {token,newPassword} = req.body;
+    await authServices.resetPassword(token,newPassword);
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Password reset successfully. Please log in"
+    })
+};

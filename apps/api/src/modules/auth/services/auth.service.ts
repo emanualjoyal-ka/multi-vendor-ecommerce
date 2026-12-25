@@ -2,14 +2,16 @@ import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { ErrorCode } from "../../../common/errors/error-codes.js";
 import { LoginRequest, RegisterRequest } from "../types/auth.request.types.js"
-import { GetUserResponse, LoginResponse, NewAccessTokenResponse, RegisterResponse } from "../types/auth.response.types.js"
+import { GetUserResponse, LoginResponse, NewAccessTokenResponse, RegisterResponse, ResendVerificationTokenResponse, SendForgotPasswordResponse } from "../types/auth.response.types.js"
 import * as authRepository from "../repositories/auth.repository.js"
 import { hashCredential, verifyCredential } from "../../../common/utils/hash-credential.js";
 import { Role } from "@repo/shared";
 import { generateAccountToken, hashAccountToken } from "../../../common/utils/account-token.util.js";
-import { sendVerificationEmail } from "../../../config/email.config.js";
+import { sendPasswordResetEmail, sendVerificationEmail } from "../../../config/email.config.js";
 import { v4 as uuidv4 } from "uuid";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../../../common/utils/generateToken.util.js";
+import { AccountTokenPurpose } from "../../../../../../packages/database/generated/prisma/enums.js";
+import { APP_CONSTANTS } from "../../../common/constants/app.constants.js";
 
 
 export const registerCustomer=async(input:RegisterRequest,role:Role.CUSTOMER):Promise<RegisterResponse>=>{
@@ -31,7 +33,8 @@ export const registerCustomer=async(input:RegisterRequest,role:Role.CUSTOMER):Pr
         id:user.id,
         name:user.name,
         email:user.email,
-        roles:user.roles.map((userRole)=>userRole.role.name)
+        roles:user.roles.map((userRole)=>userRole.role.name),
+        verification_token:rawToken
     }
 }
 
@@ -46,7 +49,7 @@ export const loginUser=async(input:LoginRequest):Promise<LoginResponse>=>{
       if(existingUser.login_attempts >=5) await authRepository.lockUntil(existingUser.id);
       throw new ApiError("Invalid Password",HTTP_STATUS.UNAUTHORIZED,ErrorCode.UNAUTHORIZED)
     }
-    // if(!existingUser.is_email_verified) throw new ApiError("Please verify your email before loggin in",HTTP_STATUS.FORBIDDEN,ErrorCode.FORBIDDEN)
+    if(!existingUser.is_email_verified) throw new ApiError("Please verify your email before loggin in",HTTP_STATUS.FORBIDDEN,ErrorCode.FORBIDDEN)
     if(!existingUser.is_active){
       if(!input.reactivate) throw new ApiError("Your account is deactivated, Please confirm reactivation",HTTP_STATUS.FORBIDDEN,ErrorCode.FORBIDDEN)
       await authRepository.reactivateAccount(existingUser.id)
@@ -181,7 +184,7 @@ export const logoutAllSessions = async (refreshToken: string): Promise<void> => 
 };
 
 
-export const logoutSession = async (userId: string | undefined,sessionId:unknown,refreshToken:string): Promise<void> => {
+export const logoutSession = async (userId: string | undefined,sessionId:unknown): Promise<void> => {
     if (!userId) throw new ApiError("Unauthorized", HTTP_STATUS.UNAUTHORIZED, ErrorCode.UNAUTHORIZED);
     if (!sessionId || typeof sessionId !== "string") throw new ApiError("Invalid session ID", HTTP_STATUS.BAD_REQUEST);
     const session=await authRepository.revokeOneSession({
@@ -192,40 +195,94 @@ export const logoutSession = async (userId: string | undefined,sessionId:unknown
     if (!session) throw new ApiError("Session not found", HTTP_STATUS.NOT_FOUND);
 };
 
-// In Progress
+
 export const verifyEmail = async (token: string): Promise<void> => {
-  if (!token || typeof token !== "string") throw new ApiError("Invalid or expired verification link", HTTP_STATUS.BAD_REQUEST);
+  if (!token || typeof token !== "string") throw new ApiError("Invalid or expired verification link",HTTP_STATUS.BAD_REQUEST);
   const tokenHash = hashAccountToken(token);
-  const accountToken = await accountTokenModel.findOne({tokenHash,purpose:{$in:["email_verification","email_change"]},usedAt: null,expiresAt: { $gt: new Date() }});
-  if (!accountToken) throw new ApiError("Invalid or expired verification link", HTTP_STATUS.BAD_REQUEST);
-  const session = await mongoose.startSession();
-  try{
-    await session.withTransaction(async () => {
-        const consumedToken = await accountTokenModel.findOneAndUpdate(
-        {_id: accountToken._id,usedAt: null,expiresAt: { $gt: new Date() },purpose:accountToken.purpose},
-        {$set: {usedAt: new Date()}},
-        {returnDocument: "after", // returns as updated data instead of old data
-         session // says this operation belongs to the 'session' transaction or it executes outside transaction
+  const accountToken = await authRepository.findAccountToken(tokenHash);
+  if (!accountToken) throw new ApiError("Invalid or expired verification link",HTTP_STATUS.BAD_REQUEST);
+  await authRepository.verifyAccountRepository(accountToken,async (tx, { consumedToken, verifiedUser }) => {
+      if (consumedToken.count === 0) throw new ApiError("Invalid or expired verification link",HTTP_STATUS.BAD_REQUEST);
+      if (!verifiedUser) throw new ApiError("User not found", HTTP_STATUS.NOT_FOUND,ErrorCode.USER_NOT_FOUND);
+      if (accountToken.purpose === AccountTokenPurpose.EMAIL_VERIFICATION) {
+        if (verifiedUser.is_email_verified) throw new ApiError("Account already verified", HTTP_STATUS.BAD_REQUEST);
+        await tx.user.update({
+          where: {
+            id: verifiedUser.id
+          },
+          data: {
+            is_email_verified: true,
+            email_verified_at: new Date(),
+          }
         });
-        if (!consumedToken) throw new ApiError("Invalid or expired verification link", HTTP_STATUS.BAD_REQUEST);
-        const verifiedUser=await userModel.findById(consumedToken.userId).session(session);
-        if(!verifiedUser) throw new ApiError("User not found",404);
-        if(consumedToken.purpose==="email_verification"){
-            if(verifiedUser.isEmailVerified) throw new ApiError("account already verified",400)
-            verifiedUser.isEmailVerified=true;
-            verifiedUser.emailVerifiedAt=new Date();
-        }else if(consumedToken.purpose==="email_change"){
-            if(!verifiedUser.pendingEmail) throw new ApiError("No Pending email change found",400)
-            verifiedUser.email=verifiedUser.pendingEmail;
-            verifiedUser.pendingEmail=null;
-            verifiedUser.isEmailVerified=true;
-            verifiedUser.emailVerifiedAt=new Date();
-        }else{
-            throw new ApiError("Invalid verification purpose",400)
-        }
-        await verifiedUser.save({session});
-    });
- }finally{
-        await session.endSession();
- }
+      }
+      else if (accountToken.purpose === AccountTokenPurpose.EMAIL_CHANGE) {
+        if (!verifiedUser.pending_email) throw new ApiError("No pending email change found", HTTP_STATUS.BAD_REQUEST);
+        await tx.user.update({
+          where: {
+            id: verifiedUser.id
+          },
+          data: {
+            email: verifiedUser.pending_email,
+            pending_email: null,
+            is_email_verified: true,
+            email_verified_at: new Date()
+          }
+        });
+      }
+      else {
+        throw new ApiError("Invalid verification purpose", HTTP_STATUS.BAD_REQUEST);
+      }
+    }
+  );
+};
+
+
+export const resendVerificationToken = async (email: string,): Promise<ResendVerificationTokenResponse> => {
+  const user = await authRepository.findByEmail(email)
+  if (!user || user.is_email_verified) return { message: APP_CONSTANTS.GENERIC_VERIFICATION_MESSAGE };
+  const { rawToken, tokenHash } = generateAccountToken();
+  await authRepository.createAccountToken({
+    userId:user.id,
+    tokenHash,
+    purpose:AccountTokenPurpose.EMAIL_VERIFICATION,
+    expires_at:new Date(Date.now()+30*60*1000)
+  })
+  // await sendVerificationEmail(email, rawToken);
+  return {
+    message:APP_CONSTANTS.GENERIC_VERIFICATION_MESSAGE,
+    verification_token:rawToken
+  };
+};
+
+
+export const sendResetPasswordToken = async (email: string): Promise<SendForgotPasswordResponse> => {
+    const user = await authRepository.findByEmail(email)
+    if (!user) return {message: APP_CONSTANTS.GENERIC_RESET_MESSAGE};
+    const { rawToken, tokenHash } = generateAccountToken();
+    await authRepository.createAccountToken({
+      userId:user.id,
+      tokenHash,
+      purpose:AccountTokenPurpose.PASSWORD_RESET,
+      expires_at:new Date(Date.now()+15*60*1000)
+    })
+    // await sendPasswordResetEmail(email,rawToken);
+    return {
+      message:APP_CONSTANTS.GENERIC_RESET_MESSAGE,
+      reset_token:rawToken
+    };
+};
+
+
+export const resetPassword = async (token: string,newPassword: string): Promise<void> => {
+    if (!token || typeof token !== "string") throw new ApiError("Invalid or expired reset link", HTTP_STATUS.BAD_REQUEST);
+    const tokenHash = hashAccountToken(token);
+    const accountToken = await authRepository.findPasswordResetAccountToken(tokenHash,AccountTokenPurpose.PASSWORD_RESET)
+    if (!accountToken) throw new ApiError("Invalid or expired reset link",HTTP_STATUS.BAD_REQUEST);
+    const hashedPassword = await hashCredential(newPassword);
+    await authRepository.changePassword({
+      id:accountToken.id,
+      purpose:AccountTokenPurpose.PASSWORD_RESET,
+      hashedPassword
+    })
 };
