@@ -15,6 +15,14 @@ export interface RegisterCustomerWithVerification extends RegisterCustomerData, 
     roleId:string;
 }
 
+export interface RegisterSellerWithVerification extends RegisterCustomerData,VerificationData{
+    roleId:string[];
+    business_name:string;
+    business_email:string;
+    business_phone?:string;
+    tax_identifier?:string;
+}
+
 export interface CreateSession{
     user_id:string;
     refresh_token_hash:string;

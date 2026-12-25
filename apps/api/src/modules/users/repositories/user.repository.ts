@@ -1,5 +1,5 @@
 import { prisma } from "@ecommerce/database";
-import { ChangePasswordData, CreateAddressData, GetAllSessionData, UpdateAddressData, UpdateProfileData } from "../types/user.repository.types.js";
+import { AddSellerProfileData, ChangePasswordData, CreateAddressData, GetAllSessionData, UpdateAddressData, UpdateProfileData } from "../types/user.repository.types.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
 import { AccountTokenPurpose } from "../../../../../../packages/database/generated/prisma/enums.js";
@@ -7,6 +7,7 @@ import { AccountTokenPurpose } from "../../../../../../packages/database/generat
 const sessionTable=prisma.userSession
 const userTable=prisma.user
 const addressTable=prisma.address
+const sellerTable=prisma.sellerProfile
 
 
 export const getProfile=(userId:string)=>{
@@ -30,6 +31,21 @@ export const getProfile=(userId:string)=>{
                 }
             }
         }
+    })
+}
+
+
+export const findSellerProfile=(userId:string)=>{
+    return sellerTable.findUnique({
+        where:{
+            user_id:userId
+        }
+    })
+}
+
+export const addSellerProfile=(data:AddSellerProfileData)=>{
+    return sellerTable.create({
+        data
     })
 }
 

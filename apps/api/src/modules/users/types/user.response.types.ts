@@ -35,7 +35,7 @@ export interface AddressResponse{
   full_name:string;
   phone:string;
   line1:string;
-  line2:string | null;
+  line2?:string;
   city:string;
   state:string;
   postal_code:string;
@@ -46,4 +46,10 @@ export interface AddressResponse{
 export type GetAddressesResponse={
   addresses:AddressResponse[];
   count:number;
+}
+
+export interface addSellerProfileResponse{
+  business_name:string;
+  business_email:string;
+  business_phone?:string | null;
 }

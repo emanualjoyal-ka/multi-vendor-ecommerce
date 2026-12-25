@@ -27,3 +27,10 @@ export interface CreateAddressRequest{
     postal_code:string;
     country:string;
 }
+
+export interface AddSellerProfileRequest{
+    business_name:string;
+    business_email:string;
+    business_phone?:string;
+    tax_identifier?:string;
+}

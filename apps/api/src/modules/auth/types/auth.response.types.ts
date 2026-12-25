@@ -1,10 +1,15 @@
 
-export interface RegisterResponse{
+export interface RegisterCustomerResponse{
     id:string;
     name:string;
     email:string;
     roles:string[];
     verification_token:string;
+}
+
+export interface RegisterSellerResponse extends RegisterCustomerResponse{
+    business_name:string;
+    business_email:string;
 }
 
 export interface LoginResponse{

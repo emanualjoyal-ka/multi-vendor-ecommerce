@@ -2,11 +2,12 @@ import {Router} from "express"
 import { authenticate } from "../../../middleware/auth.middleware.js"
 import * as userController from "../controllers/user.controller.js"
 import { validate } from "../../../middleware/validation.middleware.js"
-import { changeEmailSchema, changePasswordSchema, createAddressSchema, updateAddressSchema, updateProfileSchema } from "@repo/validation"
+import { addSellerProfileSchema, changeEmailSchema, changePasswordSchema, createAddressSchema, updateAddressSchema, updateProfileSchema } from "@repo/validation"
 
 const router=Router()
 
 router.get("/get-profile",authenticate,userController.getProfile)
+router.post("/add-seller-profile",authenticate,validate(addSellerProfileSchema),userController.addSellerProfile)
 router.get("/get-addresses",authenticate,userController.getAddresses)
 router.post("/create-address",authenticate,validate(createAddressSchema),userController.createAddress)
 router.patch("/default-address/:addressId",authenticate,userController.makeAddressDefault)

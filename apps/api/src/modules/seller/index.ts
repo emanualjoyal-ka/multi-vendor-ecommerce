@@ -1,0 +1,1 @@
+export {default as sellerRouter} from "./routes/seller.routes.js"
