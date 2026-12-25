@@ -1,4 +1,4 @@
-import { UpdateAddressRequest, UpdateProfileRequest } from "./user.request.types.js";
+import { CreateAddressRequest, UpdateAddressRequest, UpdateProfileRequest } from "./user.request.types.js";
 
 export interface GetAllSessionData{
     userId:string;
@@ -19,3 +19,8 @@ export interface ChangePasswordData{
 export interface UpdateProfileData extends UpdateProfileRequest {}
 
 export interface UpdateAddressData extends UpdateAddressRequest {}
+
+export interface CreateAddressData extends CreateAddressRequest{
+    user_id:string;
+    is_default: boolean;
+}

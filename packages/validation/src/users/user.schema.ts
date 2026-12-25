@@ -36,6 +36,17 @@ export const updateAddressSchema = z.object({
     }
 );
 
+export const createAddressSchema = z.object({
+    full_name: z.string().trim().min(2).max(150),
+    phone: z.string().trim().min(10).max(20),
+    line1: z.string().trim().min(1).max(255),
+    line2: z.string().trim().max(255).nullable().optional(),
+    city: z.string().trim().min(1).max(100),
+    state: z.string().trim().min(1).max(100),
+    postal_code: z.string().trim().min(1).max(20),
+    country: z.string().trim().min(1).max(100)
+}).strict()
+
 
 export const changeEmailSchema=z.object({
     email:z.email("Invalid email address")

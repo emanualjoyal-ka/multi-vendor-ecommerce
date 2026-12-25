@@ -1,13 +1,64 @@
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { ErrorCode } from "../../../common/errors/error-codes.js";
-import { GetAllSessionResponse, SendChangeEmailTokenResponse } from "../types/user.response.types.js";
+import { GetAddressesResponse, GetAllSessionResponse, GetProfileResponse, SendChangeEmailTokenResponse } from "../types/user.response.types.js";
 import * as userRepository from "../repositories/user.repository.js"
 import { hashCredential, verifyCredential } from "../../../common/utils/hash-credential.js";
 import { findByEmail, findById } from "../../auth/repositories/auth.repository.js";
-import { UpdateAddressRequest, UpdateProfileRequest } from "../types/user.request.types.js";
+import { CreateAddressRequest, UpdateAddressRequest, UpdateProfileRequest } from "../types/user.request.types.js";
 import { generateAccountToken } from "../../../common/utils/account-token.util.js";
 import { sendVerificationEmail } from "../../../config/email.config.js";
+
+
+export const getProfile=async(userId:string):Promise<GetProfileResponse>=>{
+    const user=await userRepository.getProfile(userId)
+    if (!user) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
+    return {
+        name:user.name,
+        email:user.email,
+        phone:user.phone,
+        is_email_verified:user.is_email_verified,
+        roles:user.roles.map((userRole)=>userRole.role.name)
+    }
+}
+
+
+export const getAddresses=async(userId:string):Promise<GetAddressesResponse>=>{
+    const user=await findById(userId);
+    if (!user) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
+    const {addresses,count}=await userRepository.getAddresses(user.id);
+    return {
+        addresses,
+        count
+    }
+}
+
+
+export const createAddress=async(userId:string,input:CreateAddressRequest):Promise<void>=>{
+    const user=await findById(userId);
+    if (!user) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
+    const count=await userRepository.getAddressCount(user.id)
+    if(count>=3) throw new ApiError("You can only have 3 addresses", HTTP_STATUS.BAD_REQUEST)
+    await userRepository.createAddress({user_id:userId,is_default: count === 0,...input})
+}
+
+
+export const makeAddressDefault=async(userId:string,addressId:unknown):Promise<void>=>{
+    if (!addressId || typeof addressId !== "string") throw new ApiError("Invalid address ID", HTTP_STATUS.BAD_REQUEST);
+    const user=await findById(userId);
+    if (!user) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
+    await userRepository.makeAddressDefault(userId,addressId)
+}
+
+
+export const deleteAddress=async(userId:string,addressId:unknown):Promise<void>=>{
+    if (!addressId || typeof addressId !== "string") throw new ApiError("Invalid address ID", HTTP_STATUS.BAD_REQUEST);
+    const user=await findById(userId);
+    if (!user) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
+    const address=await userRepository.findAddressById(userId,addressId)
+    if (!address) throw new ApiError("Address not found",HTTP_STATUS.NOT_FOUND);
+    await userRepository.deleteAddress(userId,addressId,address.is_default)
+}
 
 
 export const getAllSessions = async (userId: string,page: number,limit: number): Promise<GetAllSessionResponse> => {
@@ -100,12 +151,4 @@ export const deactivateUserAccount = async (userId: string):Promise<void> => {
     if (!user) throw new ApiError("User not found", HTTP_STATUS.NOT_FOUND,ErrorCode.USER_NOT_FOUND);
     if (!user.is_active) throw new ApiError("Account is already deactivated", HTTP_STATUS.BAD_REQUEST);
     await userRepository.deactivateUserAccount(user.id)
-};
-
-
-export const activateUserAccount = async (userId: string):Promise<void> => {
-    const user = await findById(userId)
-    if (!user) throw new ApiError("User not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
-    if (user.is_active) throw new ApiError("Account is already active", HTTP_STATUS.BAD_REQUEST);
-    await userRepository.activateUserAccount(user.id)
 };

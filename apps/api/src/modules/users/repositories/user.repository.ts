@@ -1,11 +1,141 @@
 import { prisma } from "@ecommerce/database";
-import { ChangePasswordData, GetAllSessionData, UpdateAddressData, UpdateProfileData } from "../types/user.repository.types.js";
+import { ChangePasswordData, CreateAddressData, GetAllSessionData, UpdateAddressData, UpdateProfileData } from "../types/user.repository.types.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
 import { AccountTokenPurpose } from "../../../../../../packages/database/generated/prisma/enums.js";
 
 const sessionTable=prisma.userSession
 const userTable=prisma.user
+const addressTable=prisma.address
+
+
+export const getProfile=(userId:string)=>{
+    return userTable.findUnique({
+        where:{
+            id:userId,
+            is_deleted:false
+        },
+        select:{
+            name:true,
+            email:true,
+            phone:true,
+            is_email_verified:true,
+            roles:{
+                include:{
+                    role:{
+                        select:{
+                            name:true
+                        }
+                    }
+                }
+            }
+        }
+    })
+}
+
+
+export const getAddresses=async(userId:string)=>{
+    const [addresses,count]=await Promise.all([
+        addressTable.findMany({
+            where:{
+                user_id:userId
+            },
+            omit:{
+                user_id:true,
+                created_at:true,
+                updated_at:true
+            },
+            orderBy:{
+                created_at:"asc"
+            }
+        }),
+        addressTable.count({
+            where:{
+                user_id:userId
+            }
+        })
+    ])
+    return {addresses,count}
+}
+
+export const getAddressCount=(userId:string)=>{
+    return addressTable.count({
+        where:{
+            user_id:userId
+        }
+    })
+}
+
+export const createAddress=(data:CreateAddressData)=>{
+    return addressTable.create({
+        data
+    })
+}
+
+export const makeAddressDefault=(userId:string,addressId:string)=>{
+    return prisma.$transaction(async(tx)=>{
+        await tx.address.updateMany({
+            where: {
+                user_id: userId
+            },
+            data: {
+                is_default: false
+            }
+        }),
+        await tx.address.update({
+            where: {
+                id: addressId,
+                user_id: userId
+            },
+            data: {
+                is_default: true
+            }
+        })
+    }
+);
+}
+
+
+export const findAddressById = (userId: string, addressId: string) => {
+    return addressTable.findFirst({
+        where: {
+            id: addressId,
+            user_id: userId
+        }
+    });
+};
+
+
+export const deleteAddress=(userId:string,addressId:string,isDefault:boolean)=>{
+    return prisma.$transaction(async(tx)=>{
+        await tx.address.delete({
+            where:{
+                id:addressId,
+                user_id:userId
+            }
+        })
+        if(isDefault){
+            const nextAddress=await tx.address.findFirst({
+                where:{
+                    user_id:userId
+                },
+                orderBy:{
+                    created_at:"asc"
+                }
+            })
+            if(nextAddress){
+                await tx.address.update({
+                    where:{
+                        id:nextAddress.id
+                    },
+                    data:{
+                        is_default:true
+                    }
+                })
+            }
+        }
+    })
+}
 
 export const getAllSessions=async(data:GetAllSessionData)=>{
     const [sessions,totalItems]=await Promise.all([
@@ -176,17 +306,5 @@ export const deactivateUserAccount=(userId:string)=>{
                 is_revoked:true
             }
         })
-    })
-}
-
-
-export const activateUserAccount=(userId:string)=>{
-    return userTable.update({
-        where:{
-            id:userId
-        },
-        data:{
-            is_active:true
-        }
     })
 }
