@@ -1,6 +1,6 @@
 import { prisma } from "@ecommerce/database"
 import { Role } from "@repo/shared"
-import { ChangePasswordData, CreateAccountTokenData, CreateSession, RegisterCustomerWithVerification, RevokeAllSessionsData, RevokeOneSession, RevokeSessionData, SessionData, UpdateSession, UserData, VerifyAccountCallback } from "../types/auth.repository.types.js"
+import { ChangePasswordData, CreateAccountTokenData, CreateSession, RegisterCustomerWithVerification, RegisterSellerWithVerification, RevokeAllSessionsData, RevokeOneSession, RevokeSessionData, SessionData, UpdateSession, UserData, VerifyAccountCallback } from "../types/auth.repository.types.js"
 import { AccountTokenPurpose } from "../../../../../../packages/database/generated/prisma/enums.js"
 import { AccountToken } from "../../../../../../packages/database/generated/prisma/client.js"
 import ApiError from "../../../common/errors/app.error.js"
@@ -111,6 +111,58 @@ export const registerCustomerWithVerification = async (input: RegisterCustomerWi
     return user;
   });
 };
+
+
+export const registerSellerWithVerification = async (input: RegisterSellerWithVerification) => {
+  return prisma.$transaction(async (tx) => {
+    const user = await tx.user.create({
+      data: {
+        name: input.name,
+        email: input.email,
+        password_hash: input.hashed_password,
+        phone:input.phone,
+        roles: {
+          create: input.roleId.map((roleId) => ({
+            role_id: roleId
+          }))
+        },
+        seller_profile:{
+          create:{
+            business_name: input.business_name,
+            business_email: input.business_email,
+            business_phone: input.business_phone,
+            tax_identifier: input.tax_identifier
+          }
+        }
+      },
+      include: {
+        roles: {
+          include: {
+            role: true
+          },
+        },
+        seller_profile:{
+          select:{
+            business_email:true,
+            business_name:true
+          }
+        }
+      },
+    });
+
+    await tx.accountToken.create({
+      data: {
+        token_hash:input.token_hash,
+        purpose:AccountTokenPurpose.EMAIL_VERIFICATION,
+        user_id: user.id,
+        expires_at:new Date(Date.now() + 30 * 60 * 1000)
+      },
+    });
+
+    return user;
+  });
+};
+
 
 export const increaseLoginAttempt = async (userId: string) => {
     return userTable.update({

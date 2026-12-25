@@ -1,18 +1,28 @@
 import { Request, Response } from "express"
 import * as authServices from "../services/auth.service.js"
-import { Role } from "@repo/shared"
 import { sendResponse } from "../../../common/utils/api-response.util.js"
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js"
 import { clearAuthCookies, refreshCookieOptions } from "../../../common/utils/cookie.util.js"
 
 export const registerCustomer=async(req:Request,res:Response)=>{
-    const user=await authServices.registerCustomer(req.body,Role.CUSTOMER)
+    const user=await authServices.registerCustomer(req.body)
     return sendResponse(res,{
         statusCode:HTTP_STATUS.CREATED,
-        message:"User created successfully",
+        message:"Customer created successfully",
         data:user
     })
 }
+
+
+export const registerSeller=async(req:Request,res:Response)=>{
+    const user=await authServices.registerSeller(req.body)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.CREATED,
+        message:"Application submitted, we will review your application and approve soon, You can continue using, browse products and order products",
+        data:user
+    })
+}
+
 
 export const loginUser=async(req:Request,res:Response)=>{
     const {user,accessToken,refreshToken}=await authServices.loginUser(req.body);

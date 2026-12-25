@@ -1,8 +1,8 @@
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { ErrorCode } from "../../../common/errors/error-codes.js";
-import { LoginRequest, RegisterRequest } from "../types/auth.request.types.js"
-import { GetUserResponse, LoginResponse, NewAccessTokenResponse, RegisterResponse, ResendVerificationTokenResponse, SendForgotPasswordResponse } from "../types/auth.response.types.js"
+import { LoginRequest, RegisterCustomerRequest, RegisterSellerRequest } from "../types/auth.request.types.js"
+import { GetUserResponse, LoginResponse, NewAccessTokenResponse, RegisterCustomerResponse, RegisterSellerResponse, ResendVerificationTokenResponse, SendForgotPasswordResponse } from "../types/auth.response.types.js"
 import * as authRepository from "../repositories/auth.repository.js"
 import { hashCredential, verifyCredential } from "../../../common/utils/hash-credential.js";
 import { Role } from "@repo/shared";
@@ -14,11 +14,11 @@ import { AccountTokenPurpose } from "../../../../../../packages/database/generat
 import { APP_CONSTANTS } from "../../../common/constants/app.constants.js";
 
 
-export const registerCustomer=async(input:RegisterRequest,role:Role.CUSTOMER):Promise<RegisterResponse>=>{
+export const registerCustomer=async(input:RegisterCustomerRequest):Promise<RegisterCustomerResponse>=>{
     const existingUser = await authRepository.findByEmail(input.email)
     if (existingUser) throw new ApiError("User already exists",HTTP_STATUS.CONFLICT,ErrorCode.EMAIL_ALREADY_EXISTS);
     const hashed_password = await hashCredential(input.password)
-    const customerRole=await authRepository.findRole(role)
+    const customerRole=await authRepository.findRole(Role.CUSTOMER)
     if(!customerRole) throw new ApiError("CUSTOMER role not configured",HTTP_STATUS.CONFLICT)
     const {rawToken,tokenHash}=generateAccountToken();
     const user = await authRepository.registerCustomerWithVerification(
@@ -34,6 +34,33 @@ export const registerCustomer=async(input:RegisterRequest,role:Role.CUSTOMER):Pr
         name:user.name,
         email:user.email,
         roles:user.roles.map((userRole)=>userRole.role.name),
+        verification_token:rawToken
+    }
+}
+
+export const registerSeller=async(input:RegisterSellerRequest):Promise<RegisterSellerResponse>=>{
+  const existingUser = await authRepository.findByEmail(input.email)
+    if (existingUser) throw new ApiError("User already exists",HTTP_STATUS.CONFLICT,ErrorCode.EMAIL_ALREADY_EXISTS);
+    const hashed_password = await hashCredential(input.password)
+    const customerRole=await authRepository.findRole(Role.CUSTOMER)
+    const sellerRole = await authRepository.findRole(Role.SELLER);
+    if(!customerRole || !sellerRole) throw new ApiError("Required roles are not configured",HTTP_STATUS.CONFLICT)
+    const {rawToken,tokenHash}=generateAccountToken();
+    const user = await authRepository.registerSellerWithVerification(
+    {
+      ...input,
+      hashed_password,
+      roleId:[customerRole.id,sellerRole.id],
+      token_hash: tokenHash
+    });
+    // await sendVerificationEmail(input.email,rawToken) // Use BullMQ
+    return {
+        id:user.id,
+        name:user.name,
+        email:user.email,
+        roles:user.roles.map((userRole)=>userRole.role.name),
+        business_email:user.seller_profile!.business_email,
+        business_name:user.seller_profile!.business_name,
         verification_token:rawToken
     }
 }

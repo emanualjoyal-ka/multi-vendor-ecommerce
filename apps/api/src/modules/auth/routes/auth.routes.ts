@@ -1,12 +1,13 @@
 import {Router} from "express"
 import * as authController from "../controllers/auth.controller.js"
 import { validate } from "../../../middleware/validation.middleware.js";
-import { loginSchema, registerSchema, resendVerificationTokenSchema, resetPasswordSchema, sendResetPasswordTokenSchema } from "@repo/validation"
+import { loginSchema, registerCustomerSchema, registerSellerSchema, resendVerificationTokenSchema, resetPasswordSchema, sendResetPasswordTokenSchema } from "@repo/validation"
 import { authenticate } from "../../../middleware/auth.middleware.js";
 
 const router=Router()
 
-router.post("/register-customer",validate(registerSchema),authController.registerCustomer)
+router.post("/register-customer",validate(registerCustomerSchema),authController.registerCustomer)
+router.post("/register-seller",validate(registerSellerSchema),authController.registerSeller)
 router.post("/login",validate(loginSchema),authController.loginUser)
 router.get("/me",authenticate,authController.getCurrentUser)
 router.post("/refresh-token",authController.handleRefreshToken)

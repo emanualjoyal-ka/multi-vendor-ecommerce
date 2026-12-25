@@ -1,4 +1,4 @@
-import { CreateAddressRequest, UpdateAddressRequest, UpdateProfileRequest } from "./user.request.types.js";
+import { AddSellerProfileRequest, CreateAddressRequest, UpdateAddressRequest, UpdateProfileRequest } from "./user.request.types.js";
 
 export interface GetAllSessionData{
     userId:string;
@@ -23,4 +23,8 @@ export interface UpdateAddressData extends UpdateAddressRequest {}
 export interface CreateAddressData extends CreateAddressRequest{
     user_id:string;
     is_default: boolean;
+}
+
+export interface AddSellerProfileData extends AddSellerProfileRequest {
+    user_id:string;
 }

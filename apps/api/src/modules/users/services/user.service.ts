@@ -1,11 +1,11 @@
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { ErrorCode } from "../../../common/errors/error-codes.js";
-import { GetAddressesResponse, GetAllSessionResponse, GetProfileResponse, SendChangeEmailTokenResponse } from "../types/user.response.types.js";
+import { addSellerProfileResponse, GetAddressesResponse, GetAllSessionResponse, GetProfileResponse, SendChangeEmailTokenResponse } from "../types/user.response.types.js";
 import * as userRepository from "../repositories/user.repository.js"
 import { hashCredential, verifyCredential } from "../../../common/utils/hash-credential.js";
 import { findByEmail, findById } from "../../auth/repositories/auth.repository.js";
-import { CreateAddressRequest, UpdateAddressRequest, UpdateProfileRequest } from "../types/user.request.types.js";
+import { AddSellerProfileRequest, CreateAddressRequest, UpdateAddressRequest, UpdateProfileRequest } from "../types/user.request.types.js";
 import { generateAccountToken } from "../../../common/utils/account-token.util.js";
 import { sendVerificationEmail } from "../../../config/email.config.js";
 
@@ -23,12 +23,39 @@ export const getProfile=async(userId:string):Promise<GetProfileResponse>=>{
 }
 
 
+export const addSellerProfile=async(userId:string,input:AddSellerProfileRequest):Promise<addSellerProfileResponse>=>{
+    const userExists=await findById(userId)
+    if (!userExists) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
+    const sellerProfileExists=await userRepository.findSellerProfile(userId)
+    if (sellerProfileExists) throw new ApiError("Seller Profile already exists", HTTP_STATUS.CONFLICT);
+    const user=await userRepository.addSellerProfile({
+        user_id:userExists.id,
+        ...input
+    })
+    return {
+        business_name:user.business_name,
+        business_email:user.business_email,
+        business_phone:user.business_phone
+    }
+}
+
+
 export const getAddresses=async(userId:string):Promise<GetAddressesResponse>=>{
     const user=await findById(userId);
     if (!user) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
     const {addresses,count}=await userRepository.getAddresses(user.id);
     return {
-        addresses,
+        addresses: addresses.map((address) => ({
+            full_name: address.full_name,
+            phone: address.phone,
+            line1: address.line1,
+            line2: address.line2 ?? undefined,
+            city: address.city,
+            state: address.state,
+            postal_code: address.postal_code,
+            country: address.country,
+            is_default: address.is_default
+        })),
         count
     }
 }
