@@ -4,6 +4,7 @@ import { ErrorCode } from "../../../common/errors/error-codes.js"
 import { findById } from "../../auth/repositories/auth.repository.js"
 import { findSellerProfile } from "../../users/repositories/user.repository.js"
 import * as sellerRepository from "../repositories/seller.repository.js" 
+import { UpdateSellerProfileRequest } from "../types/seller.request.types.js"
 import { GetSellerProfileResponse } from "../types/seller.response.types.js"
 
 export const getSellerProfile=async(userId:string):Promise<GetSellerProfileResponse>=>{
@@ -19,4 +20,16 @@ export const getSellerProfile=async(userId:string):Promise<GetSellerProfileRespo
         verification_status:profile.verification_status,
         rejection_reason:profile.rejection_reason ?? undefined
     }
+}
+
+export const updateSellerProfile=async(input:UpdateSellerProfileRequest,userId:string):Promise<void>=>{
+    const user=await findById(userId)
+    if(!user) throw new ApiError("user not found",HTTP_STATUS.NOT_FOUND,ErrorCode.USER_NOT_FOUND)
+    await sellerRepository.updateSellerProfile(userId,input)
+}
+
+export const deleteSellerProfile=async(userId:string):Promise<void>=>{
+    const user=await findById(userId)
+    if(!user) throw new ApiError("user not found",HTTP_STATUS.NOT_FOUND,ErrorCode.USER_NOT_FOUND)
+    await sellerRepository.deleteSellerProfile(userId)
 }

@@ -56,6 +56,6 @@ export const changeEmailSchema=z.object({
 export const addSellerProfileSchema = z.object({
     business_name:z.string().trim().min(3, "Business name must contain at least 3 characters"),
     business_email:z.email("Invalid email address"),
-    businees_phone:z.string().min(10, "Invalid phone number").optional(),
+    business_phone:z.string().min(10, "Invalid phone number").optional(),
     tax_identifier:z.string().min(10, "Invalid tax identifier").optional()
 }).strict();

@@ -11,3 +11,23 @@ export const getSellerProfile=async(req:Request,res:Response)=>{
         data
     })
 }
+
+
+export const updateSellerProfile=async(req:Request,res:Response)=>{
+    const userId=req.user!.user_id
+    await sellerServices.updateSellerProfile(req.body,userId)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Seller Profile updates successfully"
+    })
+}
+
+
+export const deleteSellerProfile=async(req:Request,res:Response)=>{
+    const userId=req.user!.user_id
+    await sellerServices.deleteSellerProfile(userId)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Seller Profile deleted successfully"
+    })
+}
