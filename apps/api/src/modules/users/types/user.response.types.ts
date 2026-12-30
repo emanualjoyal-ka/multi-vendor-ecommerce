@@ -1,11 +1,4 @@
-interface Pagination{
-  page: number;
-  limit: number;
-  totalItems: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
-};
+import { Pagination } from "../../../common/types/pagination.response.types.js";
 
 interface Sessions {
     id:string;

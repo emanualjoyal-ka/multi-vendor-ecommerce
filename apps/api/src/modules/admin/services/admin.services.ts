@@ -1,8 +1,36 @@
+import { Role } from "@repo/shared";
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { ErrorCode } from "../../../common/errors/error-codes.js";
-import { findById } from "../../auth/repositories/auth.repository.js";
+import { findByEmail, findById, findRole } from "../../auth/repositories/auth.repository.js";
 import * as adminRepository from "../repositories/admin.repository.js"
+import { GetSellerProfileApplicationsResponse, RegisterAdminResponse } from "../types/admin.response.types.js";
+import { hashCredential } from "../../../common/utils/hash-credential.js";
+import { RegisterAdminRequest } from "../types/admin.requet.types.js";
+
+
+
+export const registerAdmin=async(input:RegisterAdminRequest,userId:string):Promise<RegisterAdminResponse>=>{
+    if (!userId) throw new ApiError("Unauthorized", HTTP_STATUS.UNAUTHORIZED, ErrorCode.UNAUTHORIZED);
+    const existingUser = await findByEmail(input.email)
+    if (existingUser) throw new ApiError("User already exists",HTTP_STATUS.CONFLICT,ErrorCode.EMAIL_ALREADY_EXISTS);
+    const hashed_password = await hashCredential(input.password)
+    const adminRole=await findRole(Role.ADMIN)
+    if(!adminRole) throw new ApiError("ADMIN role not configured",HTTP_STATUS.CONFLICT)
+    const user = await adminRepository.registerAdmin(
+    {
+      ...input,
+      hashed_password,
+      roleId:adminRole.id
+    });
+    return {
+        id:user.id,
+        name:user.name,
+        email:user.email,
+        roles:user.roles.map((userRole)=>userRole.role.name)
+    }
+}
+
 
 export const activateUserAccount = async (userId: string):Promise<void> => {
     const user = await findById(userId)
@@ -10,3 +38,24 @@ export const activateUserAccount = async (userId: string):Promise<void> => {
     if (user.is_active) throw new ApiError("Account is already active", HTTP_STATUS.BAD_REQUEST);
     await adminRepository.activateUserAccount(user.id)
 };
+
+
+export const getSellerProfileApplications=async(userId:string,page: number,limit: number):Promise<GetSellerProfileApplicationsResponse>=>{
+    if (!userId) throw new ApiError("Unauthorized", HTTP_STATUS.UNAUTHORIZED, ErrorCode.UNAUTHORIZED);
+    if (!Number.isInteger(page) || !Number.isInteger(limit) || page < 1 || limit < 1) throw new ApiError("Invalid pagination parameters", HTTP_STATUS.BAD_REQUEST);
+    const safeLimit = Math.min(limit, 50);
+    const skip = (page - 1) * safeLimit;
+    const {applications,totalItems}=await adminRepository.getSellerProfileApplications(skip,limit)
+    const totalPages = Math.ceil(totalItems / safeLimit);
+    return {
+        data:applications,
+        pagination: {
+            page,
+            limit: safeLimit,
+            totalItems,
+            totalPages,
+            hasNextPage: page < totalPages,
+            hasPreviousPage: page > 1
+        }
+    };
+}
