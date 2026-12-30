@@ -7,7 +7,8 @@ import { addSellerProfileSchema, changeEmailSchema, changePasswordSchema, create
 const router=Router()
 
 router.get("/get-profile",authenticate,userController.getProfile)
-router.post("/add-seller-profile",authenticate,validate(addSellerProfileSchema),userController.addSellerProfile)
+router.post("/submit-seller-profile",authenticate,validate(addSellerProfileSchema),userController.submitSellerProfileApplication)
+router.patch("/resubmit-seller-profile",authenticate,validate(addSellerProfileSchema),userController.resubmitSellerProfileApplication)
 router.get("/get-addresses",authenticate,userController.getAddresses)
 router.post("/create-address",authenticate,validate(createAddressSchema),userController.createAddress)
 router.patch("/default-address/:addressId",authenticate,userController.makeAddressDefault)

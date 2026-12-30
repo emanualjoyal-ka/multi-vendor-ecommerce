@@ -28,8 +28,12 @@ export const updateSellerProfile=async(input:UpdateSellerProfileRequest,userId:s
     await sellerRepository.updateSellerProfile(userId,input)
 }
 
+
+// Do somethign for this , when a user with [CUSTOMER,SELLER] deletes seller profile
+// user is stil CUSTOMER
+// But when a [SELLER] deletes seller profile, what should happen
 export const deleteSellerProfile=async(userId:string):Promise<void>=>{
-    const user=await findById(userId)
+    const user=await findSellerProfile(userId)
     if(!user) throw new ApiError("user not found",HTTP_STATUS.NOT_FOUND,ErrorCode.USER_NOT_FOUND)
     await sellerRepository.deleteSellerProfile(userId)
 }

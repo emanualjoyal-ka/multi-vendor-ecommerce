@@ -11,4 +11,5 @@ export interface RegisterAdminData{
     hashed_password:string;
     phone:string;
     roleId:string;
+    token_hash:string;
 }

@@ -2,7 +2,7 @@ import { prisma } from "@ecommerce/database";
 import { AddSellerProfileData, ChangePasswordData, CreateAddressData, GetAllSessionData, UpdateAddressData, UpdateProfileData } from "../types/user.repository.types.js";
 import ApiError from "../../../common/errors/app.error.js";
 import { HTTP_STATUS } from "../../../common/constants/http.constants.js";
-import { AccountTokenPurpose } from "../../../../../../packages/database/generated/prisma/enums.js";
+import { AccountTokenPurpose, SellerVerificationStatus } from "../../../../../../packages/database/generated/prisma/enums.js";
 
 const sessionTable=prisma.userSession
 const userTable=prisma.user
@@ -43,9 +43,26 @@ export const findSellerProfile=(userId:string)=>{
     })
 }
 
-export const addSellerProfile=(data:AddSellerProfileData)=>{
+export const submitSellerProfileApplication=(data:AddSellerProfileData)=>{
     return sellerTable.create({
         data
+    })
+}
+
+
+export const resubmitSellerProfileApplication=(data:AddSellerProfileData)=>{
+    return sellerTable.update({
+        where:{
+            user_id:data.user_id
+        },
+        data:{
+            business_email:data.business_email,
+            business_name:data.business_name,
+            business_phone:data.business_phone,
+            tax_identifier:data.tax_identifier,
+            rejection_reason:null,
+            verification_status:SellerVerificationStatus.PENDING
+        }
     })
 }
 

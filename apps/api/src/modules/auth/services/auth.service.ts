@@ -26,7 +26,7 @@ export const registerCustomer=async(input:RegisterCustomerRequest):Promise<Regis
       ...input,
       hashed_password,
       roleId:customerRole.id,
-      token_hash: tokenHash,
+      token_hash: tokenHash
     });
     // await sendVerificationEmail(input.email,rawToken) // Use BullMQ
     return {
