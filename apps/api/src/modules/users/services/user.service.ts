@@ -23,12 +23,29 @@ export const getProfile=async(userId:string):Promise<GetProfileResponse>=>{
 }
 
 
-export const addSellerProfile=async(userId:string,input:AddSellerProfileRequest):Promise<addSellerProfileResponse>=>{
+export const submitSellerProfileApplication=async(userId:string,input:AddSellerProfileRequest):Promise<addSellerProfileResponse>=>{
     const userExists=await findById(userId)
     if (!userExists) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
     const sellerProfileExists=await userRepository.findSellerProfile(userId)
     if (sellerProfileExists) throw new ApiError("Seller Profile already exists", HTTP_STATUS.CONFLICT);
-    const user=await userRepository.addSellerProfile({
+    const user=await userRepository.submitSellerProfileApplication({
+        user_id:userExists.id,
+        ...input
+    })
+    return {
+        business_name:user.business_name,
+        business_email:user.business_email,
+        business_phone:user.business_phone ?? undefined
+    }
+}
+
+
+export const resubmitSellerProfileApplication=async(userId:string,input:AddSellerProfileRequest):Promise<addSellerProfileResponse>=>{
+    const userExists=await findById(userId)
+    if (!userExists) throw new ApiError("user not found", HTTP_STATUS.NOT_FOUND, ErrorCode.USER_NOT_FOUND);
+    const sellerProfileExists=await userRepository.findSellerProfile(userId)
+    if (!sellerProfileExists) throw new ApiError("Seller Profile doesn't exists", HTTP_STATUS.NOT_FOUND);
+    const user=await userRepository.resubmitSellerProfileApplication({
         user_id:userExists.id,
         ...input
     })

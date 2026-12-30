@@ -18,7 +18,8 @@ export const registerAdmin=async(req:Request,res:Response)=>{
 
 export const activateUserAccount=async(req:Request,res:Response)=>{
     const id=req.user!.user_id;
-    await adminServices.activateUserAccount(id)
+    const {userId}=req.params
+    await adminServices.activateUserAccount(id,userId)
     return sendResponse(res,{
         statusCode:HTTP_STATUS.OK,
         message:"Account activated successfully"
@@ -33,5 +34,38 @@ export const getSellerProfileApplications=async(req:Request,res:Response)=>{
     return sendResponse(res,{
         statusCode:HTTP_STATUS.OK,
         data
+    })
+}
+
+
+export const startSellerProfileReview=async(req:Request,res:Response)=>{
+    const userId=req.user!.user_id;
+    const {sellerId}=req.params;
+    await adminServices.startSellerProfileReview(userId,sellerId)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Seller Profile Review has started"
+    })
+}
+
+
+export const approveSellerProfile=async(req:Request,res:Response)=>{
+    const userId=req.user!.user_id;
+    const {sellerId}=req.params;
+    await adminServices.approveSellerProfile(userId,sellerId)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Seller Profile Application approved"
+    })
+}
+
+
+export const rejectSellerProfile=async(req:Request,res:Response)=>{
+    const userId=req.user!.user_id;
+    const {sellerId}=req.params;
+    await adminServices.rejectSellerProfile(userId,sellerId,req.body.rejection_reason)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.OK,
+        message:"Seller Profile Application rejected successfully",
     })
 }

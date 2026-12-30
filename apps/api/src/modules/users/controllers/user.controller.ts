@@ -14,15 +14,28 @@ export const getProfile=async(req:Request,res:Response)=>{
     })
 }
 
-export const addSellerProfile=async(req:Request,res:Response)=>{
+
+export const submitSellerProfileApplication=async(req:Request,res:Response)=>{
     const userId=req.user!.user_id;
-    const data=await userServices.addSellerProfile(userId,req.body)
+    const data=await userServices.submitSellerProfileApplication(userId,req.body)
     return sendResponse(res,{
         statusCode:HTTP_STATUS.CREATED,
         message:"Application submitted, we will review your application and approve soon",
         data
     })
 }
+
+
+export const resubmitSellerProfileApplication=async(req:Request,res:Response)=>{
+    const userId=req.user!.user_id;
+    const data=await userServices.resubmitSellerProfileApplication(userId,req.body)
+    return sendResponse(res,{
+        statusCode:HTTP_STATUS.CREATED,
+        message:"Application submitted, we will review your application and approve soon",
+        data
+    })
+}
+
 
 export const getAddresses=async(req:Request,res:Response)=>{
     const userId=req.user!.user_id;
